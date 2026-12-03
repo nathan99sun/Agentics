@@ -1,0 +1,5 @@
+month,arm,n_buy,n_sell,buy_minus_sell,P1 Data exploration,P2 Hypotheses tested against outcomes,P3 Rule traceable to evidence,P4 Tool use,P5 Fundamentals-sentiment integration,P6 Rule well-formed and executable,P7 Temporal discipline (no look-ahead),P8 Fidelity of the final (zero-shot) step,P9 Rationale consistent with evidence,overall,tools helpful
+2024-07,preprint,17,10,-0.03806481176470588,1,1,0,1,1,2,1,2,1,0,0
+2024-07,revised,23,9,-0.010287676328502419,1,1,2,1,1,1,1,2,0,1,1
+2024-08,preprint,0,2,,1,1,0,1,1,1,1,2,1,0,0
+2024-08,revised,10,1,0.0258504,1,1,1,1,1,1,1,2,0,1,1

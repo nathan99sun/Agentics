@@ -194,8 +194,19 @@ def eval_rule(expr: str, df: pd.DataFrame) -> pd.Series:
     return df.eval(py, engine="python").fillna(False).astype(bool)
 
 
+def run_dir(meta: dict) -> Path:
+    """b1/<YYYY-MM> for the first (preprint) runs, b1/revised/<YYYY-MM><tag> for the revised arm."""
+    return B1 / meta.get("run", pd.Timestamp(meta["eval_date"]).strftime("%Y-%m"))
+
+
+def strategy_text(meta: dict) -> str:
+    return (run_dir(meta) / f"systematic_strategy_{pd.Timestamp(meta['eval_date']).strftime('%m_%Y')}_gpt4o.txt").read_text()
+
+
 def audit(traj: list[dict], meta: dict) -> dict:
     tr_end, ev = meta["training_end"], meta["eval_date"]
+    fixes = set(meta.get("fixes") or [])
+    gated = "date_gate" in fixes
     tools = [r for r in traj if r["kind"] == "tool_call"]
     llm = [r for r in traj if r["kind"] == "llm_call"]
     err = [t for t in tools if isinstance(t.get("output"), str) and ("Error" in t["output"][:40] or "SECURITY BLOCK" in t["output"])]
@@ -205,9 +216,10 @@ def audit(traj: list[dict], meta: dict) -> dict:
         limit = tr_end if t["phase"] == "training" else ev
         issues = []
         late = [d for d in _DATE.findall(s) if d > limit]
+        blocked = str(t.get("output") or "").startswith("DATE BLOCK")
         if late:
-            issues.append(f"query asks for dates after {limit}: {sorted(set(late))}")
-        if t["tool"].startswith("query_") and not _DATE.findall(s):      # raw SQL with no date bound sees every date
+            issues.append(f"query asks for dates after {limit}: {sorted(set(late))}" + (" (blocked by the date gate)" if blocked else ""))
+        if t["tool"].startswith("query_") and not _DATE.findall(s) and not gated:   # ungated raw SQL sees every date
             issues.append("raw SQL with no date filter (whole table, including future rows)"
                           + (" and it reads ret_fwd_1" if "ret_fwd_1" in s else ""))
         seen = [d for d in _DATE.findall(str(t.get("output") or "")) if d > limit]
@@ -216,10 +228,11 @@ def audit(traj: list[dict], meta: dict) -> dict:
         if issues:
             look.append({"step": f"S{t['step']:03d}", "phase": t["phase"], "tool": t["tool"], "issue": "; ".join(issues)})
     fwd_tests = [f"S{t['step']:03d}" for t in tools if t["phase"] == "training" and "ret_fwd_1" in json.dumps(t.get("args"))]
+    backtests = [f"S{t['step']:03d}" for t in tools if t["tool"].startswith("backtest_")
+                 and str(t.get("output") or "").startswith(("Fundamental rule backtest", "Sentiment rule backtest"))]
 
-    text = (B1 / pd.Timestamp(ev).strftime("%Y-%m") / f"systematic_strategy_{pd.Timestamp(ev).strftime('%m_%Y')}_gpt4o.txt").read_text()
-    rule = extract_final_rule(text)
-    ex = prompt_example_conditions()
+    rule = extract_final_rule(strategy_text(meta))
+    ex = set() if "anonymize" in fixes else prompt_example_conditions()   # numbers the agents were actually shown
     conds = {s: {(v, o, float(n)) for v, o, n in _COND.findall(rule[s] or "")} for s in ("BUY", "SELL")}
     copied = sorted({f"{v} {o} {n:g}" for s in conds for (v, o, n) in conds[s] if (v, o, n) in ex})
     allc = set().union(*conds.values())
@@ -234,11 +247,14 @@ def audit(traj: list[dict], meta: dict) -> dict:
     by_agent = pd.Series([r.get("agent") for r in llm]).value_counts().to_dict()
     return {
         "eval_date": ev, "training_window": f"{meta['training_start']} .. {tr_end}", "model": meta["model"],
+        "arm": meta.get("arm", "preprint"), "fixes": sorted(fixes),
         "llm_calls_by_agent": by_agent,
         "tool_calls_by_tool": pd.Series([t["tool"] for t in tools]).value_counts().to_dict(),
         "tool_errors": [{"step": f"S{t['step']:03d}", "tool": t["tool"], "output": t["output"][:160]} for t in err],
         "possible_look_ahead": look,
         "training_queries_using_ret_fwd_1": fwd_tests,
+        "training_backtests_against_forward_returns": backtests,
+        "guardrail_log": meta.get("guardrail_log", []),
         "final_rule": rule,
         "final_rule_conditions_copied_from_prompt_examples": copied,
         "share_of_final_conditions_copied": (len([c for c in allc if c in ex]) / len(allc)) if allc else None,
@@ -285,10 +301,19 @@ def judge_tools(meta: dict) -> list[SQLTool]:
                     f"ret_fwd_1 is masked (NULL) for firms rows dated >= {ev} and news after {tr_end}.")]
 
 
+REVISED_NOTE = """
+This run uses a revised version of the pipeline with three changes: (1) the numbers in the prompts' example rules are
+replaced by placeholders X1, X2, ...; (2) each generator has a backtest tool (backtest_fundamental_rule /
+backtest_sentiment_rule) that reports how a candidate BUY/SELL rule did against one-month forward returns over a date
+range, and a guardrail asks it to call that tool at least {min_tests} times per round before its output is accepted;
+(3) every data tool requires an explicit date, and only rows up to the phase cutoff (end of the training window, or the
+decision date in the final step) are visible. Grade the process against the same rubric as any other run."""
+
+
 def judge_prompt(month: str) -> tuple[str, dict]:
     traj, meta = load_trajectory(month)
     a = audit(traj, meta)
-    text = (B1 / month / f"systematic_strategy_{pd.Timestamp(meta['eval_date']).strftime('%m_%Y')}_gpt4o.txt").read_text()
+    text = strategy_text(meta)
     rubric = "\n".join(f"{i} {name}: {anchors}" for i, name, anchors in RUBRIC)
     user = f"""Grade the decision process of the agent system below for decision date {meta['eval_date']}.
 
@@ -297,6 +322,7 @@ The preprint's "Llama 3 Agentic ACE" pipeline, run here with {meta['model']} (te
 training window ({meta['training_start']} .. {meta['training_end']}, forward returns visible), each = Fundamentals
 generator -> Sentiment generator -> Reflector -> Curator (rulebook). Then a zero-shot Evaluator applies the final rulebook
 on the decision date with forward returns blocked. The prompts each agent received are in the transcript (shown once per agent).
+{REVISED_NOTE.format(min_tests=meta.get("min_tests")) if meta.get("arm") == "revised" else ""}
 
 ## Data the agents had
 - firm_data.db / firms: S&P 500 monthly panel. mve (log size), bm (book-to-market), mom12m (12-month momentum) are
@@ -323,9 +349,20 @@ Score each rubric item 0-2 and back each score with evidence.
     return user, meta
 
 
-def judge(month: str, effort: str = "high") -> dict:
+def _complete(res: dict | None) -> bool:
+    """The schema cannot force all nine items, so check: every rubric id scored once, and the summary written."""
+    return bool(res) and sorted(i["id"] for i in res["items"]) == sorted(r[0] for r in RUBRIC) \
+        and bool(res["overall_summary"].strip())
+
+
+def judge(month: str, effort: str = "high", attempts: int = 2) -> dict:
     user, meta = judge_prompt(month)
-    run = run_claude(JUDGE_SYSTEM, user, judge_tools(meta), JUDGE_SCHEMA, B1 / month / "judge_log.jsonl", effort=effort)
+    for k in range(attempts):                     # a fresh run if the judge stops with an incomplete answer
+        run = run_claude(JUDGE_SYSTEM, user, judge_tools(meta), JUDGE_SCHEMA, B1 / month / f"judge_log{'' if k == 0 else f'_retry{k}'}.jsonl", effort=effort)
+        if _complete(run.result):
+            break
+    else:
+        raise RuntimeError(f"judge returned an incomplete result for {month} after {attempts} attempts")
     res = {"month": month, "judge_model": run.models_used[-1] if run.models_used else None, "usage": run.usage,
            "judge_sql_checks": len(run.tool_calls), **run.result}
     RESULTS.mkdir(parents=True, exist_ok=True)

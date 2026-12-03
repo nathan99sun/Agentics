@@ -15,6 +15,7 @@ These benchmarks implement the two-stage benchmark plan of Nov 2026 (stages from
 - `common.py`: paths, data-file lookup, API keys (from `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` or a key file outside the repo, never committed), a read-only SQL tool, and `run_claude`, a logged tool loop with a JSON-schema final answer.
 - `b1_ace_pipeline.py`: executes the preprint pipeline's notebook code (`paper_preprint_source()`) with three asserted edits (the LLM, the base URL, the rate limit) and records CrewAI's event bus (every LLM call, tool call and task) to JSONL.
 - `b1_judge.py`: rubric P1–P9 (0/1/2 anchors), transcript renderer, deterministic audit (tool errors, look-ahead, use of forward returns, thresholds copied from prompt examples, whether the rule executes), the judge, and `outcome()`, which reveals returns only after scoring.
+- `b1_revised.py`: round 2 of benchmark (1). The preprint pipeline plus the three fixes agreed on 2026-11-23 (placeholder thresholds in the prompt examples, a forward-return backtest tool with a guardrail of at least 3 tests per round, date-gated tools). Run it with `run_month(date, arm="revised")`. Notebook: `benchmarks/benchmark1_revised_pipeline.ipynb`.
 - `b2_attribution.py`: data assembly, the fact sheet (Sharpe decomposition, by year, leave-one-quarter-out, CAPM, stock / leg / industry contributions, exposures), the typed-claim schema, and `verify_claims`.
 - `b2_explain.py`: runs the explainer and builds the review table.
 - `results/`: shareable outputs (scores, claims, review sheets). No raw transcripts.
@@ -47,8 +48,8 @@ pipeline notebooks look), the repo root, then `../Data` and `<project>/data` out
 The other inputs (`GPT 3.5 ACE/`, `Returns/`, `sp500_portfolio_weights.csv`, `Llama 3 Agentic ACE/`) are in the repo.
 
 **3. The saved runs (to view without paying for new ones).** Raw transcripts contain licensed data, so they are shared
-as a zip, not through git. Unzip `benchmark_runs_2026-11-19.zip` into `data_local/benchmarks/` so that
-`data_local/benchmarks/b1/2024-07/trajectory.jsonl` exists. Without it:
+as a zip, not through git. Unzip the latest `benchmark_runs_<date>.zip` (2026-12-03 includes the revised arm) into `data_local/benchmarks/`
+so that `data_local/benchmarks/b1/2024-07/trajectory.jsonl` exists. Without it:
 - benchmark (2) still runs: it falls back to the committed `results/b2_explanation.json`;
 - benchmark (1) stops with a message, because its notebook shows the transcripts themselves.
 

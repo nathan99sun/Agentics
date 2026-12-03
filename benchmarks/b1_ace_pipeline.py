@@ -132,8 +132,13 @@ def windows(eval_date: str) -> tuple[str, str]:
     return train_start_dt.strftime("%Y-%m-%d"), train_end_dt.strftime("%Y-%m-%d")
 
 
-def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per_minute: int = 60) -> Path:
-    """Run training (ACE x iterations) + zero-shot evaluation for one month; returns the output directory."""
+def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per_minute: int = 60,
+              arm: str = "preprint", fixes: tuple[str, ...] | None = None, min_tests: int = 3, tag: str = "") -> Path:
+    """Run training (ACE x iterations) + zero-shot evaluation for one month; returns the output directory.
+
+    arm="preprint": the preprint pipeline as is; output in b1/<YYYY-MM>/ (where the first runs live).
+    arm="revised":  plus the fixes in b1_revised (all three by default); output in b1/revised/<YYYY-MM><tag>/.
+    """
     os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
     os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
     os.environ.setdefault("OTEL_SDK_DISABLED", "true")
@@ -141,7 +146,12 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
 
     work = LOCAL / "b1" / "db"
     build_databases(work)
-    out = LOCAL / "b1" / pd.Timestamp(eval_date).strftime("%Y-%m")
+    run = pd.Timestamp(eval_date).strftime("%Y-%m") + tag
+    if arm == "revised":
+        from .b1_revised import ALL_FIXES
+        fixes = tuple(ALL_FIXES if fixes is None else fixes)
+        run = f"revised/{run}"
+    out = LOCAL / "b1" / run
     out.mkdir(parents=True, exist_ok=True)
     rec = Recorder(out / "trajectory.jsonl")
     rec.attach()
@@ -151,15 +161,21 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
     t0 = time.time()
     try:
         os.chdir(work)                                   # the pipeline's tools open 'firm_data.db' / 'sentiment_data.db'
-        exec(paper_preprint_source(model, calls_per_minute), ns)
+        if arm == "revised":
+            from .b1_revised import revised_namespace
+            ns = revised_namespace(model, calls_per_minute, fixes, min_tests)
+        else:
+            exec(paper_preprint_source(model, calls_per_minute), ns)
         S = ns["PIPELINE_STATE"]
         S["current_eval_date"] = eval_date
         training_start, training_end = windows(eval_date)
         rec.phase = "training"
         S["allow_returns"] = True
+        S["data_cutoff"] = training_end              # used only by the revised arm's date gate
         rulebook = ns["run_ace_loop"](training_start, training_end, iterations=iterations)
         rec.phase = "zero_shot_eval"
         S["allow_returns"] = False
+        S["data_cutoff"] = eval_date
         final = ns["generate_zero_shot_signals"](rulebook, eval_date)
     finally:
         os.chdir(cwd)
@@ -169,6 +185,8 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
     fn.write_text(f"--- OPTIMIZED ACE RULEBOOK ---\n{rulebook}\n\n--- FINAL ZERO-SHOT STRATEGY ---\n{final}")
     meta = dict(eval_date=eval_date, training_start=training_start, training_end=training_end, model=model,
                 iterations=iterations, seconds=round(time.time() - t0, 1), usage=rec.usage, steps=rec.n,
-                source_notebook=str(NB.relative_to(REPO)), run_at=datetime.now().isoformat(timespec="seconds"))
+                source_notebook=str(NB.relative_to(REPO)), run_at=datetime.now().isoformat(timespec="seconds"),
+                run=run, arm=arm, fixes=list(fixes or []), min_tests=min_tests if arm == "revised" else None,
+                guardrail_log=S.get("guardrail_log", []))
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     return out
