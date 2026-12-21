@@ -255,6 +255,10 @@ def audit(traj: list[dict], meta: dict) -> dict:
         "training_queries_using_ret_fwd_1": fwd_tests,
         "training_backtests_against_forward_returns": backtests,
         "guardrail_log": meta.get("guardrail_log", []),
+        **({"v2_rounds": meta.get("rounds"), "v2_in_window_objective_by_round":
+            [{k: h.get(k) for k in ("round", "objective", "t", "positive_months", "avg_buy", "avg_sell", "decision", "error")}
+             for h in meta.get("ace_history", [])], "reverted_to_round": meta.get("reverted_to_round")}
+           if meta.get("arm") in ("v2", "v3", "v4", "v5", "v6", "v7", "v8") else {}),
         "final_rule": rule,
         "final_rule_conditions_copied_from_prompt_examples": copied,
         "share_of_final_conditions_copied": (len([c for c in allc if c in ex]) / len(allc)) if allc else None,
@@ -310,6 +314,79 @@ range, and a guardrail asks it to call that tool at least {min_tests} times per 
 decision date in the final step) are visible. Grade the process against the same rubric as any other run."""
 
 
+V2_NOTE = """
+This run uses version 2 of the pipeline. On top of three earlier changes ((1) the numbers in the prompts' example rules
+are placeholders X1, X2, ...; (2) the generators have backtest tools and a guardrail asking for at least {min_tests}
+backtests per round; (3) every data tool requires an explicit date) it adds: (4) backtest outputs are signed so that
+positive = good (SELL edge = universe - SELL, i.e. the short side's return); (5) every tool only sees the 12-month
+training window, and the backtest tools take no dates; (6) an explicit objective, the unified rule's mean monthly
+long-short return over the training window: a combined-rule backtest tool for the generators, Reflector and Curator,
+the code scores the curated rule after every round and shows the score history, and the Curator decides when to stop
+(between {min_rounds} and {max_rounds} rounds). The in-window objective is training data, not the out-of-sample outcome.
+Grade the process against the same rubric as any other run. A high in-window objective alone is not evidence of a good
+process: judge how the rule was reached."""
+
+V3_EXTRA = """
+Version 3 adds: (7) a describe_variables tool (in-window percentiles) and a threshold_grid tool (one variable backtested
+at its percentile cutoffs); (8) a compare_integrations tool (fundamentals only / sentiment only / AND / OR), which the
+Reflector must call; (9) repeated backtests return the earlier result and do not count; (10) the Curator's unified rule
+must have been backtested exactly as written; (11) the code returns the best-scoring curated rulebook if a later round
+scored lower (reverted_to_round in the audit)."""
+
+V4_EXTRA = """
+Version 4 adds checks by code: (12) the zero-shot step must reproduce the curated unified rule verbatim (guardrail);
+(13) each side of the unified rule must use a fundamental and a sentiment variable, and compare_integrations also tests
+"veto" structures (one domain selects, the other removes names); (14) each side must select at least 5 names per month
+on average and at least one in every training month; (15) every number in the unified rule must match a value printed
+by describe_variables or threshold_grid, and the rulebook lists each threshold's provenance; (16) the rationale must
+quote the final rule's in-window objective; (17) describe_variables runs once and its output is then shown in every task
+description; up to 10 rounds, and the loop stops early after 2 rounds without improvement. Checks are retried a few times and then accepted, so verify them yourself."""
+
+V5_EXTRA = """
+Version 5 adds: (18) the unified rule may not depend on how firms without news (NULL avg_sentiment) are treated (checked
+by code); (19) an overlay_search tool that backtests sentiment overlays (filter / veto / attention) on a fundamental rule
+and reports each one's change in the objective versus fundamentals only; (20) a count_unified_rule tool for the
+Evaluator (decision-date counts of the unified rule, no returns); (21) every analysis already run is listed in each
+task and identical repeats are refused; (22) the rationale must state the fundamentals-only objective next to the final
+one. These are process aids; grade how the agents used them."""
+
+V6_EXTRA = """
+Version 6 replaces the free-text rule by a JSON rulebook that the code compiles: fundamental BUY/SELL atoms and
+sentiment BUY/SELL atoms ({var, op, pct}: a threshold is a percentile of the training window, converted to its value by
+code), a minimum news count for sentiment conditions, and an integration operator per side (AND, OR, F_VETO:
+fundamentals select and names whose sentiment points the other way are removed, S_VETO: the reverse, F_ONLY, S_ONLY).
+The analysis tools are explore_variable (distribution and edge at percentile cutoffs), evaluate_rulebook (objective,
+the edge of every integration operator per side, and interaction tables: how the fundamental names perform when
+sentiment agrees / disagrees / is neutral / is missing) and try_deltas (JSON delta updates to the master rulebook, each
+with its objective before and after); identical calls return cached results. The Curator writes the rulebook JSON with
+rationale and provenance; the code renders sections 1-5 from it. Also kept from earlier versions: up to 10 rounds with a
+convergence stop after 2 rounds without improvement, the best valid round is kept, the zero-shot step must copy the
+unified rule verbatim and has a count_unified_rule tool. Whether sentiment is used on a side (F_ONLY allowed) is the
+agents' choice; grade whether the choice is argued from the operator and interaction evidence."""
+
+V7_EXTRA = """
+Version 7 adds two checks by code on the Curator: each side's integration operator must be the best valid row (enough
+names) of the INTEGRATION OPERATORS table for the rulebook's atoms, and the rationale must quote the fundamentals-only
+objective next to the final one. Checks are retried a few times and then accepted, so verify them yourself."""
+
+V8_EXTRA = """
+Version 8 adds, on top of version 6: (a) checks by code on the Curator: each side's operator is the best valid row of the
+operator table, and sentiment may enter a side only if it beats the simpler operator (F_ONLY / S_ONLY) by at least 0.002
+per month; the rationale states the fundamentals-only objective; BUY and SELL are disjoint; every atom's variable was
+explored; the rationale has one "legs" entry per atom (mechanism, evidence copied from tool outputs, textbook sign,
+risk) and calls something significant only with |t| >= 2. (b) Tools: sentiment_split (among the names fundamentals
+select, the edge above / below each sentiment cutoff) and describe_selection (what the selected names look like:
+size / value / momentum / news percentiles, overlap with size and momentum extremes, monthly edge). (c) From round 2,
+exploration results, a ledger of evaluated rulebooks and a list of untested directions are in every task description,
+and repeated explorations are refused. Checks are retried a few times and then accepted, so verify them yourself."""
+
+
+SINGLE_NOTE = """
+In this run the Fundamentals and Sentiment generators are replaced by ONE generator agent ("Quant Developer
+(fundamentals and news sentiment)") that has both domains' tools and data notes and builds the whole rulebook; each
+round is Generator -> Reflector -> Curator. Grade it by the same rubric."""
+
+
 def judge_prompt(month: str) -> tuple[str, dict]:
     traj, meta = load_trajectory(month)
     a = audit(traj, meta)
@@ -322,12 +399,12 @@ The preprint's "Llama 3 Agentic ACE" pipeline, run here with {meta['model']} (te
 training window ({meta['training_start']} .. {meta['training_end']}, forward returns visible), each = Fundamentals
 generator -> Sentiment generator -> Reflector -> Curator (rulebook). Then a zero-shot Evaluator applies the final rulebook
 on the decision date with forward returns blocked. The prompts each agent received are in the transcript (shown once per agent).
-{REVISED_NOTE.format(min_tests=meta.get("min_tests")) if meta.get("arm") == "revised" else ""}
+{REVISED_NOTE.format(min_tests=meta.get("min_tests")) if meta.get("arm") == "revised" else ""}{V2_NOTE.format(**meta) if meta.get("arm") in ("v2", "v3", "v4", "v5", "v6", "v7", "v8") else ""}{V3_EXTRA if meta.get("arm") in ("v3", "v4", "v5") else ""}{V4_EXTRA if meta.get("arm") in ("v4", "v5") else ""}{V5_EXTRA if meta.get("arm") == "v5" else ""}{V6_EXTRA if meta.get("arm") in ("v6", "v7", "v8") else ""}{V7_EXTRA if meta.get("arm") == "v7" else ""}{V8_EXTRA if meta.get("arm") == "v8" else ""}{SINGLE_NOTE if (meta.get("v8_opts") or {}).get("single_generator") else ""}
 
 ## Data the agents had
 - firm_data.db / firms: S&P 500 monthly panel. mve (log size), bm (book-to-market), mom12m (12-month momentum) are
-  cross-sectional z-scores; ret_fwd_1 = next month's return. Dates are month-ends 2021-12-31 .. 2025-10-31.
-- sentiment_data.db / ravenpack: RavenPack news headlines 2023+, event_sentiment_score in [-1, 1], ret_fwd_1 of the stock.
+  cross-sectional z-scores; ret_fwd_1 = next month's return. Dates are month-ends 2021-12-31 .. 2025-11-30.
+- sentiment_data.db / ravenpack: RavenPack news headlines 2023-04 .. 2025-12, event_sentiment_score in [-1, 1], ret_fwd_1 of the stock.
   `test_sentiment_condition` aggregates the trailing 30 days per ticker into avg_sentiment and news_count.
 
 ## Questions to answer (from the research team)

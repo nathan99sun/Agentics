@@ -133,11 +133,15 @@ def windows(eval_date: str) -> tuple[str, str]:
 
 
 def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per_minute: int = 60,
-              arm: str = "preprint", fixes: tuple[str, ...] | None = None, min_tests: int = 3, tag: str = "") -> Path:
+              arm: str = "preprint", fixes: tuple[str, ...] | None = None, min_tests: int = 3, tag: str = "",
+              run: str | None = None, min_rounds: int = 3, max_rounds: int = 6, v8_opts: dict | None = None) -> Path:
     """Run training (ACE x iterations) + zero-shot evaluation for one month; returns the output directory.
 
     arm="preprint": the preprint pipeline as is; output in b1/<YYYY-MM>/ (where the first runs live).
     arm="revised":  plus the fixes in b1_revised (all three by default); output in b1/revised/<YYYY-MM><tag>/.
+    arm="v2":       the revised arm plus b1_v2 (signed SELL edge, window lock, objective loop with min/max rounds);
+                    output in b1/v2/<YYYY-MM><tag>/.
+    run:            overrides the output folder under b1/ (e.g. "grid/v2_4o/2024-07").
     """
     os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
     os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
@@ -146,11 +150,17 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
 
     work = LOCAL / "b1" / "db"
     build_databases(work)
-    run = pd.Timestamp(eval_date).strftime("%Y-%m") + tag
+    month = pd.Timestamp(eval_date).strftime("%Y-%m") + tag
     if arm == "revised":
         from .b1_revised import ALL_FIXES
         fixes = tuple(ALL_FIXES if fixes is None else fixes)
-        run = f"revised/{run}"
+    elif arm in ("v2", "v3", "v4", "v5", "v6", "v7", "v8"):
+        from .b1_v2 import V2_FIXES, V3_FIXES, V4_FIXES, V5_FIXES
+        from .b1_v6 import V6_FIXES, V7_FIXES
+        from .b1_v8 import V8_FIXES
+        fixes = {"v2": V2_FIXES, "v3": V3_FIXES, "v4": V4_FIXES, "v5": V5_FIXES, "v6": V6_FIXES, "v7": V7_FIXES,
+                 "v8": V8_FIXES}[arm]
+    run = run or (f"{arm}/{month}" if arm in ("revised", "v2", "v3", "v4", "v5", "v6", "v7", "v8") else month)
     out = LOCAL / "b1" / run
     out.mkdir(parents=True, exist_ok=True)
     rec = Recorder(out / "trajectory.jsonl")
@@ -164,6 +174,17 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
         if arm == "revised":
             from .b1_revised import revised_namespace
             ns = revised_namespace(model, calls_per_minute, fixes, min_tests)
+        elif arm in ("v2", "v3", "v4", "v5", "v6", "v7", "v8"):
+            if arm == "v8":
+                from .b1_v8 import v8_namespace
+                ns = v8_namespace(model, calls_per_minute, min_tests, min_rounds, max_rounds, **(v8_opts or {}))
+            elif arm in ("v6", "v7"):
+                from .b1_v6 import v6_namespace
+                ns = v6_namespace(model, calls_per_minute, min_tests, min_rounds, max_rounds, v7=(arm == "v7"))
+            else:
+                from .b1_v2 import v2_namespace
+                ns = v2_namespace(model, calls_per_minute, min_tests, min_rounds, max_rounds,
+                                  v3=(arm == "v3"), v4=(arm == "v4"), v5=(arm == "v5"))
         else:
             exec(paper_preprint_source(model, calls_per_minute), ns)
         S = ns["PIPELINE_STATE"]
@@ -172,6 +193,8 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
         rec.phase = "training"
         S["allow_returns"] = True
         S["data_cutoff"] = training_end              # used only by the revised arm's date gate
+        if arm in ("v2", "v3", "v4", "v5", "v6", "v7", "v8"):
+            S["data_floor"] = training_start         # window lock: nothing before the training window
         rulebook = ns["run_ace_loop"](training_start, training_end, iterations=iterations)
         rec.phase = "zero_shot_eval"
         S["allow_returns"] = False
@@ -186,7 +209,11 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
     meta = dict(eval_date=eval_date, training_start=training_start, training_end=training_end, model=model,
                 iterations=iterations, seconds=round(time.time() - t0, 1), usage=rec.usage, steps=rec.n,
                 source_notebook=str(NB.relative_to(REPO)), run_at=datetime.now().isoformat(timespec="seconds"),
-                run=run, arm=arm, fixes=list(fixes or []), min_tests=min_tests if arm == "revised" else None,
+                run=run, arm=arm, fixes=list(fixes or []), min_tests=min_tests if arm in ("revised", "v2", "v3", "v4", "v5", "v6", "v7", "v8") else None,
                 guardrail_log=S.get("guardrail_log", []))
+    if arm in ("v2", "v3", "v4", "v5", "v6", "v7", "v8"):
+        meta.update(min_rounds=min_rounds, max_rounds=max_rounds, rounds=len(S["ace_history"]),
+                    ace_history=S["ace_history"], backtests_total=S["backtests"],
+                    reverted_to_round=S.get("reverted_to_round"), stopped_by=S.get("stopped_by"), v8_opts=v8_opts or {})
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     return out

@@ -68,6 +68,9 @@ def _dates(arg: str | None, S: dict, gate: bool) -> tuple[list[str] | None, str 
     if gate and S.get("data_cutoff") and max(parts) > S["data_cutoff"]:
         return None, (f"DATE BLOCK: {max(parts)} is after the last date available in this phase ({S['data_cutoff']}). "
                       f"Use dates on or before {S['data_cutoff']}.")
+    if gate and S.get("data_floor") and min(parts) < S["data_floor"]:          # v2 only (window lock)
+        return None, (f"DATE BLOCK: {min(parts)} is before the first date available in this phase ({S['data_floor']}). "
+                      f"Use dates from {S['data_floor']} to {S['data_cutoff']}.")
     return parts, None
 
 
@@ -78,7 +81,8 @@ def _gated_con(db: str, table: str, date_col: str, S: dict, drop: set[str] = fro
     if not S["allow_returns"]:
         cols = [c for c in cols if c != "ret_fwd_1"]
     sel = ", ".join(f'"{c}"' for c in cols)
-    con.execute(f"CREATE TEMP VIEW {table} AS SELECT {sel} FROM main.{table} WHERE {date_col} <= '{S['data_cutoff']}'")
+    floor = f" AND {date_col} >= '{S['data_floor']}'" if S.get("data_floor") else ""     # v2 only (window lock)
+    con.execute(f"CREATE TEMP VIEW {table} AS SELECT {sel} FROM main.{table} WHERE {date_col} <= '{S['data_cutoff']}'{floor}")
     return con
 
 
