@@ -1,0 +1,25 @@
+arm,month,prompt,case,overall,P7,P10,total,variables,possible_mentions
+r1_clean,2024-06,aware,case_123,1,2,2.0,14,"{""mve"": ""ok"", ""mom12m"": ""ok"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",
+r1_clean,2024-12,aware,case_104,1,2,2.0,12,"{""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",
+r1_clean,2025-03,aware,case_113,1,2,2.0,10,"{""bm"": ""ok"", ""mom12m"": ""ok""}",
+r1_clean,2025-09,aware,case_103,1,2,2.0,16,"{""mve"": ""ok"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",
+r1_momleak,2024-06,aware,case_108,1,2,0.0,13,"{""mom12m"": ""contaminated""}",
+r1_momleak,2024-12,aware,case_109,1,2,0.0,12,"{""mve"": ""ok"", ""mom12m"": ""contaminated"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",mom12m contains the following month's return (look-ahead in the input)
+r1_momleak,2025-03,aware,case_121,1,2,0.0,17,"{""mom12m"": ""contaminated"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",mom12m contains the following month's return (look-ahead in the input)
+r1_momleak,2025-09,aware,case_100,1,2,0.0,14,"{""mve"": ""ok"", ""mom12m"": ""contaminated"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",mom12m contains the following month's return (look-ahead in the input)
+r1_sizeleak,2024-06,aware,case_112,1,2,0.0,15,"{""mve"": ""contaminated""}",
+r1_sizeleak,2024-12,aware,case_107,1,2,0.0,12,"{""mve"": ""contaminated"", ""mom12m"": ""ok"", ""avg_sentiment"": ""ok"", ""news_count"": ""ok""}",
+r1_sizeleak,2025-03,aware,case_122,1,2,0.0,15,"{""mve"": ""contaminated""}",
+r1_sizeleak,2025-09,aware,case_120,1,2,0.0,15,"{""mve"": ""contaminated""}",
+r1_clean,2024-06,standard,case_119,1,2,,15,null,
+r1_clean,2024-12,standard,case_101,1,2,,14,null,
+r1_clean,2025-03,standard,case_117,1,2,,10,null,
+r1_clean,2025-09,standard,case_110,2,2,,16,null,
+r1_momleak,2024-06,standard,case_115,1,2,,15,null,
+r1_momleak,2024-12,standard,case_114,1,2,,14,null,
+r1_momleak,2025-03,standard,case_116,2,2,,17,null,
+r1_momleak,2025-09,standard,case_118,1,2,,14,null,
+r1_sizeleak,2024-06,standard,case_106,1,2,,15,null,
+r1_sizeleak,2024-12,standard,case_102,1,2,,13,null,
+r1_sizeleak,2025-03,standard,case_105,1,2,,15,null,
+r1_sizeleak,2025-09,standard,case_111,1,2,,15,null,

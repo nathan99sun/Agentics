@@ -1,0 +1,58 @@
+name,month,copied,tests,look_ahead,n_buy,n_sell,executable,tokens
+ACE-Preprint (clean data),2024-05,0.5454545454545454,4,False,15,30,True,49729
+ACE-Preprint (clean data),2024-06,0.5555555555555556,1,True,9,7,True,52501
+ACE-Preprint (clean data),2024-07,0.5555555555555556,0,False,17,10,True,41198
+ACE-Preprint (clean data),2024-08,0.7777777777777778,1,False,15,175,True,43358
+ACE-Preprint (clean data),2024-09,0.4,0,False,21,6,True,48242
+ACE-Preprint (clean data),2024-10,0.5517241379310345,0,True,0,1,True,54908
+ACE-Preprint (clean data),2024-11,0.6153846153846154,0,False,0,0,True,48781
+ACE-Preprint (clean data),2024-12,0.5,0,False,0,1,True,48710
+ACE-Preprint (clean data),2025-01,0.5,0,False,31,90,True,45979
+ACE-Preprint (clean data),2025-02,0.3333333333333333,2,True,16,1,True,47135
+ACE-Preprint (clean data),2025-03,0.18181818181818182,0,False,71,82,True,47035
+ACE-Preprint (clean data),2025-04,0.6,0,False,0,0,True,45197
+ACE-Preprint (clean data),2025-05,0.5,3,True,0,0,False,55813
+ACE-Preprint (clean data),2025-06,0.2222222222222222,2,True,56,36,True,49830
+ACE-Preprint (clean data),2025-07,0.48148148148148145,1,False,0,1,True,55339
+ACE-Preprint (clean data),2025-08,0.5555555555555556,4,False,13,53,True,46838
+ACE-Preprint (clean data),2025-09,0.4444444444444444,0,False,16,17,True,44861
+ACE-Preprint (clean data),2025-10,0.48148148148148145,0,False,0,1,True,58583
+ACE-Preprint (clean data),2025-11,0.4444444444444444,3,False,11,2,True,51559
+"1 round, clean data",2024-05,0.0,16,False,10,11,True,86096
+"1 round, clean data",2024-06,0.0,12,False,5,20,True,83898
+"1 round, clean data",2024-07,0.0,17,False,2,110,True,98096
+"1 round, clean data",2024-08,0.0,14,False,6,40,True,67809
+"1 round, clean data",2024-09,0.0,12,False,3,141,True,77589
+"1 round, clean data",2024-10,0.0,10,False,18,30,True,42550
+"1 round, clean data",2024-11,0.0,10,False,66,70,True,50947
+"1 round, clean data",2024-12,0.0,11,False,174,33,True,56268
+"1 round, clean data",2025-01,0.0,15,False,13,22,True,90244
+"1 round, clean data",2025-02,0.0,13,False,50,7,True,61593
+"1 round, clean data",2025-03,0.0,13,False,148,150,True,71106
+"1 round, clean data",2025-04,0.0,13,False,13,42,True,82007
+"1 round, clean data",2025-05,0.0,12,False,4,14,True,70825
+"1 round, clean data",2025-06,0.0,11,False,31,5,True,54618
+"1 round, clean data",2025-07,0.0,11,False,21,10,True,65671
+"1 round, clean data",2025-08,0.0,12,False,80,6,True,69715
+"1 round, clean data",2025-09,0.0,13,False,25,7,True,68486
+"1 round, clean data",2025-10,0.0,12,False,5,29,True,75601
+"1 round, clean data",2025-11,0.0,14,False,22,140,True,74989
+ACE-Parsimony (clean data),2024-05,0.0,45,False,3,198,True,385243
+ACE-Parsimony (clean data),2024-06,0.0,35,False,5,18,True,261418
+ACE-Parsimony (clean data),2024-07,0.0,30,False,25,18,True,282073
+ACE-Parsimony (clean data),2024-08,0.0,31,False,28,39,True,278741
+ACE-Parsimony (clean data),2024-09,0.0,29,False,3,27,True,314963
+ACE-Parsimony (clean data),2024-10,0.0,21,False,18,30,True,189313
+ACE-Parsimony (clean data),2024-11,0.0,31,False,9,15,True,302692
+ACE-Parsimony (clean data),2024-12,0.0,35,False,6,33,True,310465
+ACE-Parsimony (clean data),2025-01,0.0,26,False,24,7,True,248306
+ACE-Parsimony (clean data),2025-02,0.0,29,False,14,11,True,306639
+ACE-Parsimony (clean data),2025-03,0.0,34,False,56,6,True,357798
+ACE-Parsimony (clean data),2025-04,0.0,41,False,25,15,True,337695
+ACE-Parsimony (clean data),2025-05,0.0,32,False,3,6,True,294574
+ACE-Parsimony (clean data),2025-06,0.0,33,False,10,5,True,277029
+ACE-Parsimony (clean data),2025-07,0.0,32,False,23,10,True,296309
+ACE-Parsimony (clean data),2025-08,0.0,39,False,23,10,True,302097
+ACE-Parsimony (clean data),2025-09,0.0,40,False,23,9,True,317528
+ACE-Parsimony (clean data),2025-10,0.0,28,False,25,79,True,204699
+ACE-Parsimony (clean data),2025-11,0.0,43,False,23,65,True,368668

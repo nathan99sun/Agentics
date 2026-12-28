@@ -1,0 +1,1230 @@
+strategy,name,kind,metric,value
+cap8_clean,"Capacity run, 8 rounds",agent,months,19.0
+preprint_4o,ACE-Preprint,agent,months,19.0
+preprint_clean,ACE-Preprint (clean data),agent,months,19.0
+preprint_mini,ACE-Preprint (mini),agent,months,19.0
+r1_clean,"1 round, clean data",agent,months,19.0
+r1_momleak,"1 round, momentum leaked",agent,months,19.0
+r1_sizeleak,"1 round, size leaked",agent,months,19.0
+revised_4o,ACE-Leakproof,agent,months,19.0
+revised_mini,ACE-Leakproof (mini),agent,months,19.0
+v2_4o,ACE-Objective,agent,months,19.0
+v2_mini,ACE-Objective (mini),agent,months,19.0
+v7_4o,ACE-Rulebook,agent,months,19.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,months,19.0
+v8_4o,ACE-Parsimony,agent,months,19.0
+v8_clean,ACE-Parsimony (clean data),agent,months,19.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,months,19.0
+size (big-small),size (big-small),baseline,months,19.0
+value (high-low bm),value (high-low bm),baseline,months,19.0
+momentum (win-lose),momentum (win-lose),baseline,months,19.0
+sentiment (high-low),sentiment (high-low),baseline,months,19.0
+best trailing-12m factor,best trailing-12m factor,baseline,months,19.0
+value+momentum composite,value+momentum composite,baseline,months,19.0
+"search, 1 condition","search, 1 condition",baseline,months,19.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,months,19.0
+cap8_clean,"Capacity run, 8 rounds",agent,months_error,0.0
+preprint_4o,ACE-Preprint,agent,months_error,1.0
+preprint_clean,ACE-Preprint (clean data),agent,months_error,1.0
+preprint_mini,ACE-Preprint (mini),agent,months_error,2.0
+r1_clean,"1 round, clean data",agent,months_error,0.0
+r1_momleak,"1 round, momentum leaked",agent,months_error,0.0
+r1_sizeleak,"1 round, size leaked",agent,months_error,0.0
+revised_4o,ACE-Leakproof,agent,months_error,0.0
+revised_mini,ACE-Leakproof (mini),agent,months_error,0.0
+v2_4o,ACE-Objective,agent,months_error,0.0
+v2_mini,ACE-Objective (mini),agent,months_error,0.0
+v7_4o,ACE-Rulebook,agent,months_error,0.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,months_error,0.0
+v8_4o,ACE-Parsimony,agent,months_error,0.0
+v8_clean,ACE-Parsimony (clean data),agent,months_error,0.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,months_error,0.0
+size (big-small),size (big-small),baseline,months_error,0.0
+value (high-low bm),value (high-low bm),baseline,months_error,0.0
+momentum (win-lose),momentum (win-lose),baseline,months_error,0.0
+sentiment (high-low),sentiment (high-low),baseline,months_error,0.0
+best trailing-12m factor,best trailing-12m factor,baseline,months_error,0.0
+value+momentum composite,value+momentum composite,baseline,months_error,0.0
+"search, 1 condition","search, 1 condition",baseline,months_error,0.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,months_error,0.0
+cap8_clean,"Capacity run, 8 rounds",agent,months_empty_side,0.0
+preprint_4o,ACE-Preprint,agent,months_empty_side,10.0
+preprint_clean,ACE-Preprint (clean data),agent,months_empty_side,7.0
+preprint_mini,ACE-Preprint (mini),agent,months_empty_side,12.0
+r1_clean,"1 round, clean data",agent,months_empty_side,0.0
+r1_momleak,"1 round, momentum leaked",agent,months_empty_side,0.0
+r1_sizeleak,"1 round, size leaked",agent,months_empty_side,0.0
+revised_4o,ACE-Leakproof,agent,months_empty_side,7.0
+revised_mini,ACE-Leakproof (mini),agent,months_empty_side,7.0
+v2_4o,ACE-Objective,agent,months_empty_side,8.0
+v2_mini,ACE-Objective (mini),agent,months_empty_side,8.0
+v7_4o,ACE-Rulebook,agent,months_empty_side,0.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,months_empty_side,0.0
+v8_4o,ACE-Parsimony,agent,months_empty_side,0.0
+v8_clean,ACE-Parsimony (clean data),agent,months_empty_side,0.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,months_empty_side,0.0
+size (big-small),size (big-small),baseline,months_empty_side,0.0
+value (high-low bm),value (high-low bm),baseline,months_empty_side,0.0
+momentum (win-lose),momentum (win-lose),baseline,months_empty_side,0.0
+sentiment (high-low),sentiment (high-low),baseline,months_empty_side,0.0
+best trailing-12m factor,best trailing-12m factor,baseline,months_empty_side,0.0
+value+momentum composite,value+momentum composite,baseline,months_empty_side,0.0
+"search, 1 condition","search, 1 condition",baseline,months_empty_side,0.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,months_empty_side,0.0
+cap8_clean,"Capacity run, 8 rounds",agent,median_n_buy,8.0
+preprint_4o,ACE-Preprint,agent,median_n_buy,1.0
+preprint_clean,ACE-Preprint (clean data),agent,median_n_buy,13.0
+preprint_mini,ACE-Preprint (mini),agent,median_n_buy,0.0
+r1_clean,"1 round, clean data",agent,median_n_buy,18.0
+r1_momleak,"1 round, momentum leaked",agent,median_n_buy,26.0
+r1_sizeleak,"1 round, size leaked",agent,median_n_buy,22.0
+revised_4o,ACE-Leakproof,agent,median_n_buy,14.0
+revised_mini,ACE-Leakproof (mini),agent,median_n_buy,35.0
+v2_4o,ACE-Objective,agent,median_n_buy,7.0
+v2_mini,ACE-Objective (mini),agent,median_n_buy,2.0
+v7_4o,ACE-Rulebook,agent,median_n_buy,23.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,median_n_buy,24.0
+v8_4o,ACE-Parsimony,agent,median_n_buy,22.0
+v8_clean,ACE-Parsimony (clean data),agent,median_n_buy,23.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,median_n_buy,22.0
+size (big-small),size (big-small),baseline,median_n_buy,51.0
+value (high-low bm),value (high-low bm),baseline,median_n_buy,51.0
+momentum (win-lose),momentum (win-lose),baseline,median_n_buy,51.0
+sentiment (high-low),sentiment (high-low),baseline,median_n_buy,35.0
+best trailing-12m factor,best trailing-12m factor,baseline,median_n_buy,51.0
+value+momentum composite,value+momentum composite,baseline,median_n_buy,51.0
+"search, 1 condition","search, 1 condition",baseline,median_n_buy,26.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,median_n_buy,8.0
+cap8_clean,"Capacity run, 8 rounds",agent,median_n_sell,8.0
+preprint_4o,ACE-Preprint,agent,median_n_sell,5.0
+preprint_clean,ACE-Preprint (clean data),agent,median_n_sell,6.0
+preprint_mini,ACE-Preprint (mini),agent,median_n_sell,22.0
+r1_clean,"1 round, clean data",agent,median_n_sell,29.0
+r1_momleak,"1 round, momentum leaked",agent,median_n_sell,19.0
+r1_sizeleak,"1 round, size leaked",agent,median_n_sell,22.0
+revised_4o,ACE-Leakproof,agent,median_n_sell,7.0
+revised_mini,ACE-Leakproof (mini),agent,median_n_sell,14.0
+v2_4o,ACE-Objective,agent,median_n_sell,1.0
+v2_mini,ACE-Objective (mini),agent,median_n_sell,2.0
+v7_4o,ACE-Rulebook,agent,median_n_sell,20.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,median_n_sell,23.0
+v8_4o,ACE-Parsimony,agent,median_n_sell,12.0
+v8_clean,ACE-Parsimony (clean data),agent,median_n_sell,15.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,median_n_sell,20.0
+size (big-small),size (big-small),baseline,median_n_sell,50.0
+value (high-low bm),value (high-low bm),baseline,median_n_sell,50.0
+momentum (win-lose),momentum (win-lose),baseline,median_n_sell,50.0
+sentiment (high-low),sentiment (high-low),baseline,median_n_sell,35.0
+best trailing-12m factor,best trailing-12m factor,baseline,median_n_sell,50.0
+value+momentum composite,value+momentum composite,baseline,median_n_sell,50.0
+"search, 1 condition","search, 1 condition",baseline,median_n_sell,25.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,median_n_sell,9.0
+cap8_clean,"Capacity run, 8 rounds",agent,mean,-0.00073
+preprint_4o,ACE-Preprint,agent,mean,-0.00917
+preprint_clean,ACE-Preprint (clean data),agent,mean,0.008389
+preprint_mini,ACE-Preprint (mini),agent,mean,0.0026
+r1_clean,"1 round, clean data",agent,mean,0.007547
+r1_momleak,"1 round, momentum leaked",agent,mean,0.001114
+r1_sizeleak,"1 round, size leaked",agent,mean,0.000324
+revised_4o,ACE-Leakproof,agent,mean,0.006451
+revised_mini,ACE-Leakproof (mini),agent,mean,-0.005413
+v2_4o,ACE-Objective,agent,mean,0.003836
+v2_mini,ACE-Objective (mini),agent,mean,0.001946
+v7_4o,ACE-Rulebook,agent,mean,0.001023
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,mean,0.004046
+v8_4o,ACE-Parsimony,agent,mean,-0.003124
+v8_clean,ACE-Parsimony (clean data),agent,mean,0.011535
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,mean,0.013996
+size (big-small),size (big-small),baseline,mean,0.008166
+value (high-low bm),value (high-low bm),baseline,mean,0.006243
+momentum (win-lose),momentum (win-lose),baseline,mean,0.009731
+sentiment (high-low),sentiment (high-low),baseline,mean,0.005499
+best trailing-12m factor,best trailing-12m factor,baseline,mean,-0.001865
+value+momentum composite,value+momentum composite,baseline,mean,0.011488
+"search, 1 condition","search, 1 condition",baseline,mean,-3.9e-05
+"search, 1-2 conditions","search, 1-2 conditions",baseline,mean,0.003754
+cap8_clean,"Capacity run, 8 rounds",agent,sd,0.062153
+preprint_4o,ACE-Preprint,agent,sd,0.050413
+preprint_clean,ACE-Preprint (clean data),agent,sd,0.036622
+preprint_mini,ACE-Preprint (mini),agent,sd,0.024565
+r1_clean,"1 round, clean data",agent,sd,0.040563
+r1_momleak,"1 round, momentum leaked",agent,sd,0.0539
+r1_sizeleak,"1 round, size leaked",agent,sd,0.053162
+revised_4o,ACE-Leakproof,agent,sd,0.022339
+revised_mini,ACE-Leakproof (mini),agent,sd,0.030491
+v2_4o,ACE-Objective,agent,sd,0.052774
+v2_mini,ACE-Objective (mini),agent,sd,0.054795
+v7_4o,ACE-Rulebook,agent,sd,0.061506
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sd,0.054433
+v8_4o,ACE-Parsimony,agent,sd,0.064923
+v8_clean,ACE-Parsimony (clean data),agent,sd,0.041078
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sd,0.045762
+size (big-small),size (big-small),baseline,sd,0.033882
+value (high-low bm),value (high-low bm),baseline,sd,0.029413
+momentum (win-lose),momentum (win-lose),baseline,sd,0.040485
+sentiment (high-low),sentiment (high-low),baseline,sd,0.023843
+best trailing-12m factor,best trailing-12m factor,baseline,sd,0.037632
+value+momentum composite,value+momentum composite,baseline,sd,0.026282
+"search, 1 condition","search, 1 condition",baseline,sd,0.038417
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sd,0.066993
+cap8_clean,"Capacity run, 8 rounds",agent,t,-0.051162
+preprint_4o,ACE-Preprint,agent,t,-0.792919
+preprint_clean,ACE-Preprint (clean data),agent,t,0.998512
+preprint_mini,ACE-Preprint (mini),agent,t,0.461358
+r1_clean,"1 round, clean data",agent,t,0.810964
+r1_momleak,"1 round, momentum leaked",agent,t,0.090058
+r1_sizeleak,"1 round, size leaked",agent,t,0.0266
+revised_4o,ACE-Leakproof,agent,t,1.258762
+revised_mini,ACE-Leakproof (mini),agent,t,-0.773856
+v2_4o,ACE-Objective,agent,t,0.316848
+v2_mini,ACE-Objective (mini),agent,t,0.154773
+v7_4o,ACE-Rulebook,agent,t,0.072516
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,t,0.323999
+v8_4o,ACE-Parsimony,agent,t,-0.209762
+v8_clean,ACE-Parsimony (clean data),agent,t,1.224048
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,t,1.333153
+size (big-small),size (big-small),baseline,t,1.050513
+value (high-low bm),value (high-low bm),baseline,t,0.925209
+momentum (win-lose),momentum (win-lose),baseline,t,1.047738
+sentiment (high-low),sentiment (high-low),baseline,t,1.005317
+best trailing-12m factor,best trailing-12m factor,baseline,t,-0.216045
+value+momentum composite,value+momentum composite,baseline,t,1.905351
+"search, 1 condition","search, 1 condition",baseline,t,-0.004404
+"search, 1-2 conditions","search, 1-2 conditions",baseline,t,0.244232
+cap8_clean,"Capacity run, 8 rounds",agent,p_two_sided,0.95976
+preprint_4o,ACE-Preprint,agent,p_two_sided,0.438152
+preprint_clean,ACE-Preprint (clean data),agent,p_two_sided,0.331266
+preprint_mini,ACE-Preprint (mini),agent,p_two_sided,0.650068
+r1_clean,"1 round, clean data",agent,p_two_sided,0.427979
+r1_momleak,"1 round, momentum leaked",agent,p_two_sided,0.929236
+r1_sizeleak,"1 round, size leaked",agent,p_two_sided,0.979072
+revised_4o,ACE-Leakproof,agent,p_two_sided,0.224198
+revised_mini,ACE-Leakproof (mini),agent,p_two_sided,0.449061
+v2_4o,ACE-Objective,agent,p_two_sided,0.755004
+v2_mini,ACE-Objective (mini),agent,p_two_sided,0.878722
+v7_4o,ACE-Rulebook,agent,p_two_sided,0.942991
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,p_two_sided,0.749673
+v8_4o,ACE-Parsimony,agent,p_two_sided,0.836209
+v8_clean,ACE-Parsimony (clean data),agent,p_two_sided,0.236715
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,p_two_sided,0.19911
+size (big-small),size (big-small),baseline,p_two_sided,0.307382
+value (high-low bm),value (high-low bm),baseline,p_two_sided,0.367096
+momentum (win-lose),momentum (win-lose),baseline,p_two_sided,0.308625
+sentiment (high-low),sentiment (high-low),baseline,p_two_sided,0.328068
+best trailing-12m factor,best trailing-12m factor,baseline,p_two_sided,0.831382
+value+momentum composite,value+momentum composite,baseline,p_two_sided,0.072836
+"search, 1 condition","search, 1 condition",baseline,p_two_sided,0.996534
+"search, 1-2 conditions","search, 1-2 conditions",baseline,p_two_sided,0.809814
+cap8_clean,"Capacity run, 8 rounds",agent,hit_rate,0.578947
+preprint_4o,ACE-Preprint,agent,hit_rate,0.315789
+preprint_clean,ACE-Preprint (clean data),agent,hit_rate,0.473684
+preprint_mini,ACE-Preprint (mini),agent,hit_rate,0.368421
+r1_clean,"1 round, clean data",agent,hit_rate,0.631579
+r1_momleak,"1 round, momentum leaked",agent,hit_rate,0.526316
+r1_sizeleak,"1 round, size leaked",agent,hit_rate,0.526316
+revised_4o,ACE-Leakproof,agent,hit_rate,0.421053
+revised_mini,ACE-Leakproof (mini),agent,hit_rate,0.368421
+v2_4o,ACE-Objective,agent,hit_rate,0.526316
+v2_mini,ACE-Objective (mini),agent,hit_rate,0.421053
+v7_4o,ACE-Rulebook,agent,hit_rate,0.473684
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,hit_rate,0.578947
+v8_4o,ACE-Parsimony,agent,hit_rate,0.473684
+v8_clean,ACE-Parsimony (clean data),agent,hit_rate,0.736842
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,hit_rate,0.578947
+size (big-small),size (big-small),baseline,hit_rate,0.684211
+value (high-low bm),value (high-low bm),baseline,hit_rate,0.631579
+momentum (win-lose),momentum (win-lose),baseline,hit_rate,0.526316
+sentiment (high-low),sentiment (high-low),baseline,hit_rate,0.526316
+best trailing-12m factor,best trailing-12m factor,baseline,hit_rate,0.526316
+value+momentum composite,value+momentum composite,baseline,hit_rate,0.684211
+"search, 1 condition","search, 1 condition",baseline,hit_rate,0.421053
+"search, 1-2 conditions","search, 1-2 conditions",baseline,hit_rate,0.473684
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe,-0.040659
+preprint_4o,ACE-Preprint,agent,sharpe,-0.630148
+preprint_clean,ACE-Preprint (clean data),agent,sharpe,0.793537
+preprint_mini,ACE-Preprint (mini),agent,sharpe,0.36665
+r1_clean,"1 round, clean data",agent,sharpe,0.644489
+r1_momleak,"1 round, momentum leaked",agent,sharpe,0.071571
+r1_sizeleak,"1 round, size leaked",agent,sharpe,0.021139
+revised_4o,ACE-Leakproof,agent,sharpe,1.000363
+revised_mini,ACE-Leakproof (mini),agent,sharpe,-0.614999
+v2_4o,ACE-Objective,agent,sharpe,0.251805
+v2_mini,ACE-Objective (mini),agent,sharpe,0.123001
+v7_4o,ACE-Rulebook,agent,sharpe,0.05763
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe,0.257489
+v8_4o,ACE-Parsimony,agent,sharpe,-0.166702
+v8_clean,ACE-Parsimony (clean data),agent,sharpe,0.972775
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe,1.059483
+size (big-small),size (big-small),baseline,sharpe,0.834863
+value (high-low bm),value (high-low bm),baseline,sharpe,0.735282
+momentum (win-lose),momentum (win-lose),baseline,sharpe,0.832658
+sentiment (high-low),sentiment (high-low),baseline,sharpe,0.798945
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe,-0.171695
+value+momentum composite,value+momentum composite,baseline,sharpe,1.51422
+"search, 1 condition","search, 1 condition",baseline,sharpe,-0.0035
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe,0.194096
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_boot_lo,-1.314564
+preprint_4o,ACE-Preprint,agent,sharpe_boot_lo,-1.907754
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_boot_lo,-0.674352
+preprint_mini,ACE-Preprint (mini),agent,sharpe_boot_lo,-1.881237
+r1_clean,"1 round, clean data",agent,sharpe_boot_lo,-0.63198
+r1_momleak,"1 round, momentum leaked",agent,sharpe_boot_lo,-0.91691
+r1_sizeleak,"1 round, size leaked",agent,sharpe_boot_lo,-0.973249
+revised_4o,ACE-Leakproof,agent,sharpe_boot_lo,-0.025416
+revised_mini,ACE-Leakproof (mini),agent,sharpe_boot_lo,-1.685643
+v2_4o,ACE-Objective,agent,sharpe_boot_lo,-1.060883
+v2_mini,ACE-Objective (mini),agent,sharpe_boot_lo,-1.913616
+v7_4o,ACE-Rulebook,agent,sharpe_boot_lo,-0.980529
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_boot_lo,-0.832023
+v8_4o,ACE-Parsimony,agent,sharpe_boot_lo,-1.142778
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_boot_lo,-0.373916
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_boot_lo,-0.157157
+size (big-small),size (big-small),baseline,sharpe_boot_lo,-0.296239
+value (high-low bm),value (high-low bm),baseline,sharpe_boot_lo,-0.601197
+momentum (win-lose),momentum (win-lose),baseline,sharpe_boot_lo,-0.282556
+sentiment (high-low),sentiment (high-low),baseline,sharpe_boot_lo,-0.501933
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_boot_lo,-1.238693
+value+momentum composite,value+momentum composite,baseline,sharpe_boot_lo,0.399285
+"search, 1 condition","search, 1 condition",baseline,sharpe_boot_lo,-1.133469
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_boot_lo,-1.33741
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_boot_hi,1.329583
+preprint_4o,ACE-Preprint,agent,sharpe_boot_hi,0.680414
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_boot_hi,1.991588
+preprint_mini,ACE-Preprint (mini),agent,sharpe_boot_hi,2.565695
+r1_clean,"1 round, clean data",agent,sharpe_boot_hi,2.395491
+r1_momleak,"1 round, momentum leaked",agent,sharpe_boot_hi,1.243763
+r1_sizeleak,"1 round, size leaked",agent,sharpe_boot_hi,1.141718
+revised_4o,ACE-Leakproof,agent,sharpe_boot_hi,2.273934
+revised_mini,ACE-Leakproof (mini),agent,sharpe_boot_hi,0.392841
+v2_4o,ACE-Objective,agent,sharpe_boot_hi,1.712578
+v2_mini,ACE-Objective (mini),agent,sharpe_boot_hi,1.963773
+v7_4o,ACE-Rulebook,agent,sharpe_boot_hi,1.073581
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_boot_hi,1.465241
+v8_4o,ACE-Parsimony,agent,sharpe_boot_hi,0.954459
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_boot_hi,2.943663
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_boot_hi,2.551661
+size (big-small),size (big-small),baseline,sharpe_boot_hi,2.461618
+value (high-low bm),value (high-low bm),baseline,sharpe_boot_hi,2.39163
+momentum (win-lose),momentum (win-lose),baseline,sharpe_boot_hi,2.060688
+sentiment (high-low),sentiment (high-low),baseline,sharpe_boot_hi,2.774541
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_boot_hi,0.967498
+value+momentum composite,value+momentum composite,baseline,sharpe_boot_hi,2.659859
+"search, 1 condition","search, 1 condition",baseline,sharpe_boot_hi,1.135916
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_boot_hi,1.291831
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_se_analytic,0.793563
+preprint_4o,ACE-Preprint,agent,sharpe_se_analytic,0.767639
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_se_analytic,0.718447
+preprint_mini,ACE-Preprint (mini),agent,sharpe_se_analytic,0.796332
+r1_clean,"1 round, clean data",agent,sharpe_se_analytic,0.841943
+r1_momleak,"1 round, momentum leaked",agent,sharpe_se_analytic,0.797871
+r1_sizeleak,"1 round, size leaked",agent,sharpe_se_analytic,0.795753
+revised_4o,ACE-Leakproof,agent,sharpe_se_analytic,0.759994
+revised_mini,ACE-Leakproof (mini),agent,sharpe_se_analytic,0.719135
+v2_4o,ACE-Objective,agent,sharpe_se_analytic,0.800586
+v2_mini,ACE-Objective (mini),agent,sharpe_se_analytic,0.795423
+v7_4o,ACE-Rulebook,agent,sharpe_se_analytic,0.794503
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_se_analytic,0.798413
+v8_4o,ACE-Parsimony,agent,sharpe_se_analytic,0.782941
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_se_analytic,0.907711
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_se_analytic,0.775685
+size (big-small),size (big-small),baseline,sharpe_se_analytic,0.854282
+value (high-low bm),value (high-low bm),baseline,sharpe_se_analytic,0.825053
+momentum (win-lose),momentum (win-lose),baseline,sharpe_se_analytic,0.798462
+sentiment (high-low),sentiment (high-low),baseline,sharpe_se_analytic,0.894207
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_se_analytic,0.791029
+value+momentum composite,value+momentum composite,baseline,sharpe_se_analytic,0.712896
+"search, 1 condition","search, 1 condition",baseline,sharpe_se_analytic,0.79473
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_se_analytic,0.777711
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_analytic_lo,-1.596042
+preprint_4o,ACE-Preprint,agent,sharpe_analytic_lo,-2.134721
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_analytic_lo,-0.61462
+preprint_mini,ACE-Preprint (mini),agent,sharpe_analytic_lo,-1.194162
+r1_clean,"1 round, clean data",agent,sharpe_analytic_lo,-1.005719
+r1_momleak,"1 round, momentum leaked",agent,sharpe_analytic_lo,-1.492258
+r1_sizeleak,"1 round, size leaked",agent,sharpe_analytic_lo,-1.538537
+revised_4o,ACE-Leakproof,agent,sharpe_analytic_lo,-0.489226
+revised_mini,ACE-Leakproof (mini),agent,sharpe_analytic_lo,-2.024503
+v2_4o,ACE-Objective,agent,sharpe_analytic_lo,-1.317343
+v2_mini,ACE-Objective (mini),agent,sharpe_analytic_lo,-1.436028
+v7_4o,ACE-Rulebook,agent,sharpe_analytic_lo,-1.499595
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_analytic_lo,-1.307401
+v8_4o,ACE-Parsimony,agent,sharpe_analytic_lo,-1.701267
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_analytic_lo,-0.80634
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_analytic_lo,-0.460861
+size (big-small),size (big-small),baseline,sharpe_analytic_lo,-0.839529
+value (high-low bm),value (high-low bm),baseline,sharpe_analytic_lo,-0.881822
+momentum (win-lose),momentum (win-lose),baseline,sharpe_analytic_lo,-0.732329
+sentiment (high-low),sentiment (high-low),baseline,sharpe_analytic_lo,-0.953702
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_analytic_lo,-1.722111
+value+momentum composite,value+momentum composite,baseline,sharpe_analytic_lo,0.116943
+"search, 1 condition","search, 1 condition",baseline,sharpe_analytic_lo,-1.561171
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_analytic_lo,-1.330219
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_analytic_hi,1.514724
+preprint_4o,ACE-Preprint,agent,sharpe_analytic_hi,0.874426
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_analytic_hi,2.201694
+preprint_mini,ACE-Preprint (mini),agent,sharpe_analytic_hi,1.927461
+r1_clean,"1 round, clean data",agent,sharpe_analytic_hi,2.294697
+r1_momleak,"1 round, momentum leaked",agent,sharpe_analytic_hi,1.635399
+r1_sizeleak,"1 round, size leaked",agent,sharpe_analytic_hi,1.580816
+revised_4o,ACE-Leakproof,agent,sharpe_analytic_hi,2.489951
+revised_mini,ACE-Leakproof (mini),agent,sharpe_analytic_hi,0.794506
+v2_4o,ACE-Objective,agent,sharpe_analytic_hi,1.820953
+v2_mini,ACE-Objective (mini),agent,sharpe_analytic_hi,1.682031
+v7_4o,ACE-Rulebook,agent,sharpe_analytic_hi,1.614856
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_analytic_hi,1.822378
+v8_4o,ACE-Parsimony,agent,sharpe_analytic_hi,1.367863
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_analytic_hi,2.751889
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_analytic_hi,2.579826
+size (big-small),size (big-small),baseline,sharpe_analytic_hi,2.509256
+value (high-low bm),value (high-low bm),baseline,sharpe_analytic_hi,2.352386
+momentum (win-lose),momentum (win-lose),baseline,sharpe_analytic_hi,2.397644
+sentiment (high-low),sentiment (high-low),baseline,sharpe_analytic_hi,2.551591
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_analytic_hi,1.378721
+value+momentum composite,value+momentum composite,baseline,sharpe_analytic_hi,2.911496
+"search, 1 condition","search, 1 condition",baseline,sharpe_analytic_hi,1.554171
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_analytic_hi,1.71841
+cap8_clean,"Capacity run, 8 rounds",agent,traded_notional_per_month,3.782898
+preprint_4o,ACE-Preprint,agent,traded_notional_per_month,2.866991
+preprint_clean,ACE-Preprint (clean data),agent,traded_notional_per_month,2.710271
+preprint_mini,ACE-Preprint (mini),agent,traded_notional_per_month,2.088068
+r1_clean,"1 round, clean data",agent,traded_notional_per_month,3.620027
+r1_momleak,"1 round, momentum leaked",agent,traded_notional_per_month,2.746719
+r1_sizeleak,"1 round, size leaked",agent,traded_notional_per_month,2.091902
+revised_4o,ACE-Leakproof,agent,traded_notional_per_month,2.310712
+revised_mini,ACE-Leakproof (mini),agent,traded_notional_per_month,2.450288
+v2_4o,ACE-Objective,agent,traded_notional_per_month,3.062098
+v2_mini,ACE-Objective (mini),agent,traded_notional_per_month,3.123724
+v7_4o,ACE-Rulebook,agent,traded_notional_per_month,2.069937
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,traded_notional_per_month,1.547418
+v8_4o,ACE-Parsimony,agent,traded_notional_per_month,2.663648
+v8_clean,ACE-Parsimony (clean data),agent,traded_notional_per_month,3.457483
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,traded_notional_per_month,2.667812
+size (big-small),size (big-small),baseline,traded_notional_per_month,0.374873
+value (high-low bm),value (high-low bm),baseline,traded_notional_per_month,0.213638
+momentum (win-lose),momentum (win-lose),baseline,traded_notional_per_month,1.180751
+sentiment (high-low),sentiment (high-low),baseline,traded_notional_per_month,3.617686
+best trailing-12m factor,best trailing-12m factor,baseline,traded_notional_per_month,2.475247
+value+momentum composite,value+momentum composite,baseline,traded_notional_per_month,0.930858
+"search, 1 condition","search, 1 condition",baseline,traded_notional_per_month,1.573262
+"search, 1-2 conditions","search, 1-2 conditions",baseline,traded_notional_per_month,3.113879
+cap8_clean,"Capacity run, 8 rounds",agent,mean_net_10bp,-0.004419
+preprint_4o,ACE-Preprint,agent,mean_net_10bp,-0.011887
+preprint_clean,ACE-Preprint (clean data),agent,mean_net_10bp,0.00573
+preprint_mini,ACE-Preprint (mini),agent,mean_net_10bp,0.000517
+r1_clean,"1 round, clean data",agent,mean_net_10bp,0.004012
+r1_momleak,"1 round, momentum leaked",agent,mean_net_10bp,-0.001594
+r1_sizeleak,"1 round, size leaked",agent,mean_net_10bp,-0.001763
+revised_4o,ACE-Leakproof,agent,mean_net_10bp,0.004157
+revised_mini,ACE-Leakproof (mini),agent,mean_net_10bp,-0.007838
+v2_4o,ACE-Objective,agent,mean_net_10bp,0.000834
+v2_mini,ACE-Objective (mini),agent,mean_net_10bp,-0.001119
+v7_4o,ACE-Rulebook,agent,mean_net_10bp,-0.001043
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,mean_net_10bp,0.002475
+v8_4o,ACE-Parsimony,agent,mean_net_10bp,-0.005753
+v8_clean,ACE-Parsimony (clean data),agent,mean_net_10bp,0.008155
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,mean_net_10bp,0.011363
+size (big-small),size (big-small),baseline,mean_net_10bp,0.007705
+value (high-low bm),value (high-low bm),baseline,mean_net_10bp,0.005936
+momentum (win-lose),momentum (win-lose),baseline,mean_net_10bp,0.008508
+sentiment (high-low),sentiment (high-low),baseline,mean_net_10bp,0.001966
+best trailing-12m factor,best trailing-12m factor,baseline,mean_net_10bp,-0.004315
+value+momentum composite,value+momentum composite,baseline,mean_net_10bp,0.010501
+"search, 1 condition","search, 1 condition",baseline,mean_net_10bp,-0.001618
+"search, 1-2 conditions","search, 1-2 conditions",baseline,mean_net_10bp,0.000698
+cap8_clean,"Capacity run, 8 rounds",agent,sharpe_net_10bp,-0.245661
+preprint_4o,ACE-Preprint,agent,sharpe_net_10bp,-0.815918
+preprint_clean,ACE-Preprint (clean data),agent,sharpe_net_10bp,0.544428
+preprint_mini,ACE-Preprint (mini),agent,sharpe_net_10bp,0.072933
+r1_clean,"1 round, clean data",agent,sharpe_net_10bp,0.341907
+r1_momleak,"1 round, momentum leaked",agent,sharpe_net_10bp,-0.102918
+r1_sizeleak,"1 round, size leaked",agent,sharpe_net_10bp,-0.115161
+revised_4o,ACE-Leakproof,agent,sharpe_net_10bp,0.652464
+revised_mini,ACE-Leakproof (mini),agent,sharpe_net_10bp,-0.887437
+v2_4o,ACE-Objective,agent,sharpe_net_10bp,0.054657
+v2_mini,ACE-Objective (mini),agent,sharpe_net_10bp,-0.071195
+v7_4o,ACE-Rulebook,agent,sharpe_net_10bp,-0.05866
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,sharpe_net_10bp,0.157876
+v8_4o,ACE-Parsimony,agent,sharpe_net_10bp,-0.306732
+v8_clean,ACE-Parsimony (clean data),agent,sharpe_net_10bp,0.687161
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,sharpe_net_10bp,0.860734
+size (big-small),size (big-small),baseline,sharpe_net_10bp,0.789897
+value (high-low bm),value (high-low bm),baseline,sharpe_net_10bp,0.694967
+momentum (win-lose),momentum (win-lose),baseline,sharpe_net_10bp,0.72841
+sentiment (high-low),sentiment (high-low),baseline,sharpe_net_10bp,0.285492
+best trailing-12m factor,best trailing-12m factor,baseline,sharpe_net_10bp,-0.392816
+value+momentum composite,value+momentum composite,baseline,sharpe_net_10bp,1.381772
+"search, 1 condition","search, 1 condition",baseline,sharpe_net_10bp,-0.144607
+"search, 1-2 conditions","search, 1-2 conditions",baseline,sharpe_net_10bp,0.036
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_4f,-0.016024
+preprint_4o,ACE-Preprint,agent,alpha_4f,-0.010794
+preprint_clean,ACE-Preprint (clean data),agent,alpha_4f,-0.001897
+preprint_mini,ACE-Preprint (mini),agent,alpha_4f,0.007488
+r1_clean,"1 round, clean data",agent,alpha_4f,-0.002757
+r1_momleak,"1 round, momentum leaked",agent,alpha_4f,-0.005278
+r1_sizeleak,"1 round, size leaked",agent,alpha_4f,-0.015221
+revised_4o,ACE-Leakproof,agent,alpha_4f,0.004481
+revised_mini,ACE-Leakproof (mini),agent,alpha_4f,-0.009304
+v2_4o,ACE-Objective,agent,alpha_4f,-0.009454
+v2_mini,ACE-Objective (mini),agent,alpha_4f,-0.010033
+v7_4o,ACE-Rulebook,agent,alpha_4f,-0.010494
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_4f,-0.004831
+v8_4o,ACE-Parsimony,agent,alpha_4f,-0.019345
+v8_clean,ACE-Parsimony (clean data),agent,alpha_4f,0.008037
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_4f,0.007377
+size (big-small),size (big-small),baseline,alpha_4f,0.0
+value (high-low bm),value (high-low bm),baseline,alpha_4f,0.0
+momentum (win-lose),momentum (win-lose),baseline,alpha_4f,0.0
+sentiment (high-low),sentiment (high-low),baseline,alpha_4f,0.002967
+best trailing-12m factor,best trailing-12m factor,baseline,alpha_4f,-0.009973
+value+momentum composite,value+momentum composite,baseline,alpha_4f,0.002473
+"search, 1 condition","search, 1 condition",baseline,alpha_4f,-0.002349
+"search, 1-2 conditions","search, 1-2 conditions",baseline,alpha_4f,-0.005653
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_4f_t_nw,-2.105005
+preprint_4o,ACE-Preprint,agent,alpha_4f_t_nw,-1.016699
+preprint_clean,ACE-Preprint (clean data),agent,alpha_4f_t_nw,-0.404077
+preprint_mini,ACE-Preprint (mini),agent,alpha_4f_t_nw,1.068694
+r1_clean,"1 round, clean data",agent,alpha_4f_t_nw,-0.406886
+r1_momleak,"1 round, momentum leaked",agent,alpha_4f_t_nw,-0.642465
+r1_sizeleak,"1 round, size leaked",agent,alpha_4f_t_nw,-3.137873
+revised_4o,ACE-Leakproof,agent,alpha_4f_t_nw,1.090184
+revised_mini,ACE-Leakproof (mini),agent,alpha_4f_t_nw,-1.054251
+v2_4o,ACE-Objective,agent,alpha_4f_t_nw,-1.09012
+v2_mini,ACE-Objective (mini),agent,alpha_4f_t_nw,-0.582253
+v7_4o,ACE-Rulebook,agent,alpha_4f_t_nw,-1.410673
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_4f_t_nw,-0.806235
+v8_4o,ACE-Parsimony,agent,alpha_4f_t_nw,-2.45482
+v8_clean,ACE-Parsimony (clean data),agent,alpha_4f_t_nw,0.935646
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_4f_t_nw,0.81675
+sentiment (high-low),sentiment (high-low),baseline,alpha_4f_t_nw,0.525004
+best trailing-12m factor,best trailing-12m factor,baseline,alpha_4f_t_nw,-2.817739
+value+momentum composite,value+momentum composite,baseline,alpha_4f_t_nw,0.761888
+"search, 1 condition","search, 1 condition",baseline,alpha_4f_t_nw,-0.346913
+"search, 1-2 conditions","search, 1-2 conditions",baseline,alpha_4f_t_nw,-0.454072
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_4f_p,0.053832
+preprint_4o,ACE-Preprint,agent,alpha_4f_p,0.326546
+preprint_clean,ACE-Preprint (clean data),agent,alpha_4f_p,0.692261
+preprint_mini,ACE-Preprint (mini),agent,alpha_4f_p,0.303289
+r1_clean,"1 round, clean data",agent,alpha_4f_p,0.690244
+r1_momleak,"1 round, momentum leaked",agent,alpha_4f_p,0.530952
+r1_sizeleak,"1 round, size leaked",agent,alpha_4f_p,0.007265
+revised_4o,ACE-Leakproof,agent,alpha_4f_p,0.294041
+revised_mini,ACE-Leakproof (mini),agent,alpha_4f_p,0.309623
+v2_4o,ACE-Objective,agent,alpha_4f_p,0.294069
+v2_mini,ACE-Objective (mini),agent,alpha_4f_p,0.569655
+v7_4o,ACE-Rulebook,agent,alpha_4f_p,0.180174
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_4f_p,0.43359
+v8_4o,ACE-Parsimony,agent,alpha_4f_p,0.027785
+v8_clean,ACE-Parsimony (clean data),agent,alpha_4f_p,0.365315
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_4f_p,0.427751
+sentiment (high-low),sentiment (high-low),baseline,alpha_4f_p,0.607795
+best trailing-12m factor,best trailing-12m factor,baseline,alpha_4f_p,0.013694
+value+momentum composite,value+momentum composite,baseline,alpha_4f_p,0.45877
+"search, 1 condition","search, 1 condition",baseline,alpha_4f_p,0.733816
+"search, 1-2 conditions","search, 1-2 conditions",baseline,alpha_4f_p,0.656737
+cap8_clean,"Capacity run, 8 rounds",agent,beta_market,-0.275026
+preprint_4o,ACE-Preprint,agent,beta_market,0.303815
+preprint_clean,ACE-Preprint (clean data),agent,beta_market,-0.309285
+preprint_mini,ACE-Preprint (mini),agent,beta_market,-0.163801
+r1_clean,"1 round, clean data",agent,beta_market,-0.0596
+r1_momleak,"1 round, momentum leaked",agent,beta_market,0.290899
+r1_sizeleak,"1 round, size leaked",agent,beta_market,0.574364
+revised_4o,ACE-Leakproof,agent,beta_market,-0.308599
+revised_mini,ACE-Leakproof (mini),agent,beta_market,0.18755
+v2_4o,ACE-Objective,agent,beta_market,-0.023339
+v2_mini,ACE-Objective (mini),agent,beta_market,0.428324
+v7_4o,ACE-Rulebook,agent,beta_market,0.46514
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,beta_market,0.198848
+v8_4o,ACE-Parsimony,agent,beta_market,0.501253
+v8_clean,ACE-Parsimony (clean data),agent,beta_market,-0.340366
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,beta_market,0.111093
+size (big-small),size (big-small),baseline,beta_market,0.0
+value (high-low bm),value (high-low bm),baseline,beta_market,0.0
+momentum (win-lose),momentum (win-lose),baseline,beta_market,0.0
+sentiment (high-low),sentiment (high-low),baseline,beta_market,0.012745
+best trailing-12m factor,best trailing-12m factor,baseline,beta_market,-0.015322
+value+momentum composite,value+momentum composite,baseline,beta_market,-0.012412
+"search, 1 condition","search, 1 condition",baseline,beta_market,-0.091188
+"search, 1-2 conditions","search, 1-2 conditions",baseline,beta_market,-0.463483
+cap8_clean,"Capacity run, 8 rounds",agent,beta_size,1.145549
+preprint_4o,ACE-Preprint,agent,beta_size,-0.648606
+preprint_clean,ACE-Preprint (clean data),agent,beta_size,0.423198
+preprint_mini,ACE-Preprint (mini),agent,beta_size,-0.612061
+r1_clean,"1 round, clean data",agent,beta_size,0.670635
+r1_momleak,"1 round, momentum leaked",agent,beta_size,-0.182782
+r1_sizeleak,"1 round, size leaked",agent,beta_size,1.414104
+revised_4o,ACE-Leakproof,agent,beta_size,-0.144165
+revised_mini,ACE-Leakproof (mini),agent,beta_size,-0.54599
+v2_4o,ACE-Objective,agent,beta_size,-0.328598
+v2_mini,ACE-Objective (mini),agent,beta_size,-0.100026
+v7_4o,ACE-Rulebook,agent,beta_size,1.189565
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,beta_size,1.187495
+v8_4o,ACE-Parsimony,agent,beta_size,1.456868
+v8_clean,ACE-Parsimony (clean data),agent,beta_size,0.319186
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,beta_size,0.812474
+size (big-small),size (big-small),baseline,beta_size,1.0
+value (high-low bm),value (high-low bm),baseline,beta_size,-0.0
+momentum (win-lose),momentum (win-lose),baseline,beta_size,-0.0
+sentiment (high-low),sentiment (high-low),baseline,beta_size,-0.068173
+best trailing-12m factor,best trailing-12m factor,baseline,beta_size,0.056614
+value+momentum composite,value+momentum composite,baseline,beta_size,-0.132073
+"search, 1 condition","search, 1 condition",baseline,beta_size,-0.176951
+"search, 1-2 conditions","search, 1-2 conditions",baseline,beta_size,1.015629
+cap8_clean,"Capacity run, 8 rounds",agent,beta_value,0.79058
+preprint_4o,ACE-Preprint,agent,beta_value,0.132036
+preprint_clean,ACE-Preprint (clean data),agent,beta_value,1.082056
+preprint_mini,ACE-Preprint (mini),agent,beta_value,-0.341665
+r1_clean,"1 round, clean data",agent,beta_value,0.330491
+r1_momleak,"1 round, momentum leaked",agent,beta_value,-0.764889
+r1_sizeleak,"1 round, size leaked",agent,beta_value,-0.258083
+revised_4o,ACE-Leakproof,agent,beta_value,0.512972
+revised_mini,ACE-Leakproof (mini),agent,beta_value,0.072258
+v2_4o,ACE-Objective,agent,beta_value,0.922933
+v2_mini,ACE-Objective (mini),agent,beta_value,0.453546
+v7_4o,ACE-Rulebook,agent,beta_value,-0.573598
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,beta_value,-0.481406
+v8_4o,ACE-Parsimony,agent,beta_value,-0.353478
+v8_clean,ACE-Parsimony (clean data),agent,beta_value,0.139359
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,beta_value,-0.328635
+size (big-small),size (big-small),baseline,beta_value,0.0
+value (high-low bm),value (high-low bm),baseline,beta_value,1.0
+momentum (win-lose),momentum (win-lose),baseline,beta_value,0.0
+sentiment (high-low),sentiment (high-low),baseline,beta_value,-0.080251
+best trailing-12m factor,best trailing-12m factor,baseline,beta_value,-3.7e-05
+value+momentum composite,value+momentum composite,baseline,beta_value,0.567612
+"search, 1 condition","search, 1 condition",baseline,beta_value,-0.303184
+"search, 1-2 conditions","search, 1-2 conditions",baseline,beta_value,0.707918
+cap8_clean,"Capacity run, 8 rounds",agent,beta_momentum,0.381661
+preprint_4o,ACE-Preprint,agent,beta_momentum,0.318863
+preprint_clean,ACE-Preprint (clean data),agent,beta_momentum,0.32076
+preprint_mini,ACE-Preprint (mini),agent,beta_momentum,0.396294
+r1_clean,"1 round, clean data",agent,beta_momentum,0.344403
+r1_momleak,"1 round, momentum leaked",agent,beta_momentum,1.006379
+r1_sizeleak,"1 round, size leaked",agent,beta_momentum,-0.004969
+revised_4o,ACE-Leakproof,agent,beta_momentum,0.306773
+revised_mini,ACE-Leakproof (mini),agent,beta_momentum,0.621746
+v2_4o,ACE-Objective,agent,beta_momentum,1.072917
+v2_mini,ACE-Objective (mini),agent,beta_momentum,0.590328
+v7_4o,ACE-Rulebook,agent,beta_momentum,0.082495
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,beta_momentum,0.023306
+v8_4o,ACE-Parsimony,agent,beta_momentum,0.163673
+v8_clean,ACE-Parsimony (clean data),agent,beta_momentum,0.346789
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,beta_momentum,0.096838
+size (big-small),size (big-small),baseline,beta_momentum,0.0
+value (high-low bm),value (high-low bm),baseline,beta_momentum,0.0
+momentum (win-lose),momentum (win-lose),baseline,beta_momentum,1.0
+sentiment (high-low),sentiment (high-low),baseline,beta_momentum,0.356002
+best trailing-12m factor,best trailing-12m factor,baseline,beta_momentum,0.801158
+value+momentum composite,value+momentum composite,baseline,beta_momentum,0.685689
+"search, 1 condition","search, 1 condition",baseline,beta_momentum,0.67274
+"search, 1-2 conditions","search, 1-2 conditions",baseline,beta_momentum,0.129411
+cap8_clean,"Capacity run, 8 rounds",agent,r2_4f,0.502479
+preprint_4o,ACE-Preprint,agent,r2_4f,0.220004
+preprint_clean,ACE-Preprint (clean data),agent,r2_4f,0.524728
+preprint_mini,ACE-Preprint (mini),agent,r2_4f,0.280924
+r1_clean,"1 round, clean data",agent,r2_4f,0.562056
+r1_momleak,"1 round, momentum leaked",agent,r2_4f,0.813697
+r1_sizeleak,"1 round, size leaked",agent,r2_4f,0.850057
+revised_4o,ACE-Leakproof,agent,r2_4f,0.357343
+revised_mini,ACE-Leakproof (mini),agent,r2_4f,0.435965
+v2_4o,ACE-Objective,agent,r2_4f,0.50194
+v2_mini,ACE-Objective (mini),agent,r2_4f,0.268345
+v7_4o,ACE-Rulebook,agent,r2_4f,0.683741
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,r2_4f,0.796588
+v8_4o,ACE-Parsimony,agent,r2_4f,0.792872
+v8_clean,ACE-Parsimony (clean data),agent,r2_4f,0.355388
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,r2_4f,0.618414
+size (big-small),size (big-small),baseline,r2_4f,1.0
+value (high-low bm),value (high-low bm),baseline,r2_4f,1.0
+momentum (win-lose),momentum (win-lose),baseline,r2_4f,1.0
+sentiment (high-low),sentiment (high-low),baseline,r2_4f,0.334211
+best trailing-12m factor,best trailing-12m factor,baseline,r2_4f,0.811554
+value+momentum composite,value+momentum composite,baseline,r2_4f,0.851122
+"search, 1 condition","search, 1 condition",baseline,r2_4f,0.515238
+"search, 1-2 conditions","search, 1-2 conditions",baseline,r2_4f,0.277821
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_size_only,-0.010248
+preprint_4o,ACE-Preprint,agent,alpha_size_only,-0.004915
+preprint_clean,ACE-Preprint (clean data),agent,alpha_size_only,0.006351
+preprint_mini,ACE-Preprint (mini),agent,alpha_size_only,0.002861
+r1_clean,"1 round, clean data",agent,alpha_size_only,0.000782
+r1_momleak,"1 round, momentum leaked",agent,alpha_size_only,-0.00726
+r1_sizeleak,"1 round, size leaked",agent,alpha_size_only,-0.010859
+revised_4o,ACE-Leakproof,agent,alpha_size_only,0.006769
+revised_mini,ACE-Leakproof (mini),agent,alpha_size_only,-0.004752
+v2_4o,ACE-Objective,agent,alpha_size_only,0.002457
+v2_mini,ACE-Objective (mini),agent,alpha_size_only,0.001381
+v7_4o,ACE-Rulebook,agent,alpha_size_only,-0.010556
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_size_only,-0.007349
+v8_4o,ACE-Parsimony,agent,alpha_size_only,-0.016472
+v8_clean,ACE-Parsimony (clean data),agent,alpha_size_only,0.006136
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_size_only,0.005549
+size (big-small),size (big-small),baseline,alpha_size_only,0.0
+value (high-low bm),value (high-low bm),baseline,alpha_size_only,0.010427
+momentum (win-lose),momentum (win-lose),baseline,alpha_size_only,0.002399
+sentiment (high-low),sentiment (high-low),baseline,alpha_size_only,0.003141
+best trailing-12m factor,best trailing-12m factor,baseline,alpha_size_only,-0.008239
+value+momentum composite,value+momentum composite,baseline,alpha_size_only,0.009884
+"search, 1 condition","search, 1 condition",baseline,alpha_size_only,-0.005018
+"search, 1-2 conditions","search, 1-2 conditions",baseline,alpha_size_only,-0.003662
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_size_only_t_nw,-0.980148
+preprint_4o,ACE-Preprint,agent,alpha_size_only_t_nw,-0.537283
+preprint_clean,ACE-Preprint (clean data),agent,alpha_size_only_t_nw,0.766467
+preprint_mini,ACE-Preprint (mini),agent,alpha_size_only_t_nw,0.341397
+r1_clean,"1 round, clean data",agent,alpha_size_only_t_nw,0.103458
+r1_momleak,"1 round, momentum leaked",agent,alpha_size_only_t_nw,-1.085709
+r1_sizeleak,"1 round, size leaked",agent,alpha_size_only_t_nw,-2.274374
+revised_4o,ACE-Leakproof,agent,alpha_size_only_t_nw,1.49967
+revised_mini,ACE-Leakproof (mini),agent,alpha_size_only_t_nw,-1.147465
+v2_4o,ACE-Objective,agent,alpha_size_only_t_nw,0.208992
+v2_mini,ACE-Objective (mini),agent,alpha_size_only_t_nw,0.082859
+v7_4o,ACE-Rulebook,agent,alpha_size_only_t_nw,-1.436192
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_size_only_t_nw,-1.586285
+v8_4o,ACE-Parsimony,agent,alpha_size_only_t_nw,-3.347916
+v8_clean,ACE-Parsimony (clean data),agent,alpha_size_only_t_nw,0.656519
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_size_only_t_nw,0.720411
+value (high-low bm),value (high-low bm),baseline,alpha_size_only_t_nw,1.573675
+momentum (win-lose),momentum (win-lose),baseline,alpha_size_only_t_nw,0.519968
+sentiment (high-low),sentiment (high-low),baseline,alpha_size_only_t_nw,0.655165
+best trailing-12m factor,best trailing-12m factor,baseline,alpha_size_only_t_nw,-1.736394
+value+momentum composite,value+momentum composite,baseline,alpha_size_only_t_nw,2.361914
+"search, 1 condition","search, 1 condition",baseline,alpha_size_only_t_nw,-0.719352
+"search, 1-2 conditions","search, 1-2 conditions",baseline,alpha_size_only_t_nw,-0.304185
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char,-0.001082
+preprint_4o,ACE-Preprint,agent,skill_char,-0.007401
+preprint_clean,ACE-Preprint (clean data),agent,skill_char,0.007431
+preprint_mini,ACE-Preprint (mini),agent,skill_char,0.001428
+r1_clean,"1 round, clean data",agent,skill_char,0.007073
+r1_momleak,"1 round, momentum leaked",agent,skill_char,-0.003047
+r1_sizeleak,"1 round, size leaked",agent,skill_char,-0.004188
+revised_4o,ACE-Leakproof,agent,skill_char,0.00525
+revised_mini,ACE-Leakproof (mini),agent,skill_char,-0.002871
+v2_4o,ACE-Objective,agent,skill_char,0.003429
+v2_mini,ACE-Objective (mini),agent,skill_char,0.003242
+v7_4o,ACE-Rulebook,agent,skill_char,-0.001556
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char,-0.001671
+v8_4o,ACE-Parsimony,agent,skill_char,-0.00935
+v8_clean,ACE-Parsimony (clean data),agent,skill_char,0.014213
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char,0.011032
+size (big-small),size (big-small),baseline,skill_char,0.003439
+value (high-low bm),value (high-low bm),baseline,skill_char,0.003678
+momentum (win-lose),momentum (win-lose),baseline,skill_char,0.003169
+sentiment (high-low),sentiment (high-low),baseline,skill_char,0.006727
+best trailing-12m factor,best trailing-12m factor,baseline,skill_char,-0.001519
+value+momentum composite,value+momentum composite,baseline,skill_char,0.005847
+"search, 1 condition","search, 1 condition",baseline,skill_char,-0.001108
+"search, 1-2 conditions","search, 1-2 conditions",baseline,skill_char,0.005804
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char_t,-0.085148
+preprint_4o,ACE-Preprint,agent,skill_char_t,-0.5373
+preprint_clean,ACE-Preprint (clean data),agent,skill_char_t,0.880396
+preprint_mini,ACE-Preprint (mini),agent,skill_char_t,0.486127
+r1_clean,"1 round, clean data",agent,skill_char_t,1.195841
+r1_momleak,"1 round, momentum leaked",agent,skill_char_t,-0.326383
+r1_sizeleak,"1 round, size leaked",agent,skill_char_t,-0.569083
+revised_4o,ACE-Leakproof,agent,skill_char_t,1.058344
+revised_mini,ACE-Leakproof (mini),agent,skill_char_t,-0.618789
+v2_4o,ACE-Objective,agent,skill_char_t,0.290646
+v2_mini,ACE-Objective (mini),agent,skill_char_t,0.25247
+v7_4o,ACE-Rulebook,agent,skill_char_t,-0.166445
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char_t,-0.205852
+v8_4o,ACE-Parsimony,agent,skill_char_t,-1.049554
+v8_clean,ACE-Parsimony (clean data),agent,skill_char_t,2.076654
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char_t,1.544257
+size (big-small),size (big-small),baseline,skill_char_t,1.080793
+value (high-low bm),value (high-low bm),baseline,skill_char_t,0.908636
+momentum (win-lose),momentum (win-lose),baseline,skill_char_t,0.854462
+sentiment (high-low),sentiment (high-low),baseline,skill_char_t,1.434837
+best trailing-12m factor,best trailing-12m factor,baseline,skill_char_t,-0.36125
+value+momentum composite,value+momentum composite,baseline,skill_char_t,1.438973
+"search, 1 condition","search, 1 condition",baseline,skill_char_t,-0.225101
+"search, 1-2 conditions","search, 1-2 conditions",baseline,skill_char_t,0.420485
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char_p,0.933084
+preprint_4o,ACE-Preprint,agent,skill_char_p,0.59764
+preprint_clean,ACE-Preprint (clean data),agent,skill_char_p,0.390248
+preprint_mini,ACE-Preprint (mini),agent,skill_char_p,0.632743
+r1_clean,"1 round, clean data",agent,skill_char_p,0.247275
+r1_momleak,"1 round, momentum leaked",agent,skill_char_p,0.747899
+r1_sizeleak,"1 round, size leaked",agent,skill_char_p,0.576333
+revised_4o,ACE-Leakproof,agent,skill_char_p,0.303896
+revised_mini,ACE-Leakproof (mini),agent,skill_char_p,0.543808
+v2_4o,ACE-Objective,agent,skill_char_p,0.774645
+v2_mini,ACE-Objective (mini),agent,skill_char_p,0.803538
+v7_4o,ACE-Rulebook,agent,skill_char_p,0.869662
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char_p,0.839217
+v8_4o,ACE-Parsimony,agent,skill_char_p,0.307812
+v8_clean,ACE-Parsimony (clean data),agent,skill_char_p,0.052429
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char_p,0.139925
+size (big-small),size (big-small),baseline,skill_char_p,0.294058
+value (high-low bm),value (high-low bm),baseline,skill_char_p,0.375548
+momentum (win-lose),momentum (win-lose),baseline,skill_char_p,0.404078
+sentiment (high-low),sentiment (high-low),baseline,skill_char_p,0.168481
+best trailing-12m factor,best trailing-12m factor,baseline,skill_char_p,0.722118
+value+momentum composite,value+momentum composite,baseline,skill_char_p,0.167321
+"search, 1 condition","search, 1 condition",baseline,skill_char_p,0.824437
+"search, 1-2 conditions","search, 1-2 conditions",baseline,skill_char_p,0.679108
+cap8_clean,"Capacity run, 8 rounds",agent,style,0.000353
+preprint_4o,ACE-Preprint,agent,style,-0.001769
+preprint_clean,ACE-Preprint (clean data),agent,style,0.000958
+preprint_mini,ACE-Preprint (mini),agent,style,0.001172
+r1_clean,"1 round, clean data",agent,style,0.000473
+r1_momleak,"1 round, momentum leaked",agent,style,0.004161
+r1_sizeleak,"1 round, size leaked",agent,style,0.004512
+revised_4o,ACE-Leakproof,agent,style,0.001201
+revised_mini,ACE-Leakproof (mini),agent,style,-0.002542
+v2_4o,ACE-Objective,agent,style,0.000407
+v2_mini,ACE-Objective (mini),agent,style,-0.001297
+v7_4o,ACE-Rulebook,agent,style,0.002579
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,style,0.005717
+v8_4o,ACE-Parsimony,agent,style,0.006225
+v8_clean,ACE-Parsimony (clean data),agent,style,-0.002678
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,style,0.002964
+size (big-small),size (big-small),baseline,style,0.004726
+value (high-low bm),value (high-low bm),baseline,style,0.002565
+momentum (win-lose),momentum (win-lose),baseline,style,0.006562
+sentiment (high-low),sentiment (high-low),baseline,style,-0.001228
+best trailing-12m factor,best trailing-12m factor,baseline,style,-0.000346
+value+momentum composite,value+momentum composite,baseline,style,0.005642
+"search, 1 condition","search, 1 condition",baseline,style,0.00107
+"search, 1-2 conditions","search, 1-2 conditions",baseline,style,-0.00205
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char_5x3x3,0.0012
+preprint_4o,ACE-Preprint,agent,skill_char_5x3x3,-0.007064
+preprint_clean,ACE-Preprint (clean data),agent,skill_char_5x3x3,0.005449
+preprint_mini,ACE-Preprint (mini),agent,skill_char_5x3x3,0.000721
+r1_clean,"1 round, clean data",agent,skill_char_5x3x3,0.004814
+r1_momleak,"1 round, momentum leaked",agent,skill_char_5x3x3,-0.000437
+r1_sizeleak,"1 round, size leaked",agent,skill_char_5x3x3,-0.004559
+revised_4o,ACE-Leakproof,agent,skill_char_5x3x3,0.00566
+revised_mini,ACE-Leakproof (mini),agent,skill_char_5x3x3,-0.004748
+v2_4o,ACE-Objective,agent,skill_char_5x3x3,0.00053
+v2_mini,ACE-Objective (mini),agent,skill_char_5x3x3,-0.000714
+v7_4o,ACE-Rulebook,agent,skill_char_5x3x3,-0.002103
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char_5x3x3,-0.003473
+v8_4o,ACE-Parsimony,agent,skill_char_5x3x3,-0.009617
+v8_clean,ACE-Parsimony (clean data),agent,skill_char_5x3x3,0.011935
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char_5x3x3,0.007495
+size (big-small),size (big-small),baseline,skill_char_5x3x3,0.000762
+value (high-low bm),value (high-low bm),baseline,skill_char_5x3x3,0.001777
+momentum (win-lose),momentum (win-lose),baseline,skill_char_5x3x3,0.006032
+sentiment (high-low),sentiment (high-low),baseline,skill_char_5x3x3,0.004989
+best trailing-12m factor,best trailing-12m factor,baseline,skill_char_5x3x3,-0.002243
+value+momentum composite,value+momentum composite,baseline,skill_char_5x3x3,0.006463
+"search, 1 condition","search, 1 condition",baseline,skill_char_5x3x3,2.5e-05
+"search, 1-2 conditions","search, 1-2 conditions",baseline,skill_char_5x3x3,0.004472
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char_5x3x3_t,0.095005
+preprint_4o,ACE-Preprint,agent,skill_char_5x3x3_t,-0.514971
+preprint_clean,ACE-Preprint (clean data),agent,skill_char_5x3x3_t,0.511514
+preprint_mini,ACE-Preprint (mini),agent,skill_char_5x3x3_t,0.249511
+r1_clean,"1 round, clean data",agent,skill_char_5x3x3_t,0.953396
+r1_momleak,"1 round, momentum leaked",agent,skill_char_5x3x3_t,-0.05016
+r1_sizeleak,"1 round, size leaked",agent,skill_char_5x3x3_t,-0.620918
+revised_4o,ACE-Leakproof,agent,skill_char_5x3x3_t,1.239816
+revised_mini,ACE-Leakproof (mini),agent,skill_char_5x3x3_t,-1.302422
+v2_4o,ACE-Objective,agent,skill_char_5x3x3_t,0.043348
+v2_mini,ACE-Objective (mini),agent,skill_char_5x3x3_t,-0.066961
+v7_4o,ACE-Rulebook,agent,skill_char_5x3x3_t,-0.256592
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char_5x3x3_t,-0.483708
+v8_4o,ACE-Parsimony,agent,skill_char_5x3x3_t,-1.183905
+v8_clean,ACE-Parsimony (clean data),agent,skill_char_5x3x3_t,1.892219
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char_5x3x3_t,1.074429
+size (big-small),size (big-small),baseline,skill_char_5x3x3_t,0.39552
+value (high-low bm),value (high-low bm),baseline,skill_char_5x3x3_t,0.452649
+momentum (win-lose),momentum (win-lose),baseline,skill_char_5x3x3_t,1.60083
+sentiment (high-low),sentiment (high-low),baseline,skill_char_5x3x3_t,1.00171
+best trailing-12m factor,best trailing-12m factor,baseline,skill_char_5x3x3_t,-0.613982
+value+momentum composite,value+momentum composite,baseline,skill_char_5x3x3_t,1.664776
+"search, 1 condition","search, 1 condition",baseline,skill_char_5x3x3_t,0.005214
+"search, 1-2 conditions","search, 1-2 conditions",baseline,skill_char_5x3x3_t,0.356453
+cap8_clean,"Capacity run, 8 rounds",agent,null_mean,0.000455
+preprint_4o,ACE-Preprint,agent,null_mean,-0.004048
+preprint_clean,ACE-Preprint (clean data),agent,null_mean,-0.000542
+preprint_mini,ACE-Preprint (mini),agent,null_mean,-0.000504
+r1_clean,"1 round, clean data",agent,null_mean,0.005258
+r1_momleak,"1 round, momentum leaked",agent,null_mean,0.003159
+r1_sizeleak,"1 round, size leaked",agent,null_mean,0.007543
+revised_4o,ACE-Leakproof,agent,null_mean,-0.004852
+revised_mini,ACE-Leakproof (mini),agent,null_mean,-0.001729
+v2_4o,ACE-Objective,agent,null_mean,0.000809
+v2_mini,ACE-Objective (mini),agent,null_mean,-0.001463
+v7_4o,ACE-Rulebook,agent,null_mean,0.006975
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,null_mean,0.008342
+v8_4o,ACE-Parsimony,agent,null_mean,0.006658
+v8_clean,ACE-Parsimony (clean data),agent,null_mean,-1.2e-05
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,null_mean,0.009154
+size (big-small),size (big-small),baseline,null_mean,0.008153
+value (high-low bm),value (high-low bm),baseline,null_mean,-0.001693
+momentum (win-lose),momentum (win-lose),baseline,null_mean,0.001305
+sentiment (high-low),sentiment (high-low),baseline,null_mean,0.000345
+best trailing-12m factor,best trailing-12m factor,baseline,null_mean,0.000964
+value+momentum composite,value+momentum composite,baseline,null_mean,-0.000897
+"search, 1 condition","search, 1 condition",baseline,null_mean,0.000409
+"search, 1-2 conditions","search, 1-2 conditions",baseline,null_mean,-0.003421
+cap8_clean,"Capacity run, 8 rounds",agent,null_sd,0.008873
+preprint_4o,ACE-Preprint,agent,null_sd,0.01118
+preprint_clean,ACE-Preprint (clean data),agent,null_sd,0.010296
+preprint_mini,ACE-Preprint (mini),agent,null_sd,0.004323
+r1_clean,"1 round, clean data",agent,null_sd,0.007155
+r1_momleak,"1 round, momentum leaked",agent,null_sd,0.006221
+r1_sizeleak,"1 round, size leaked",agent,null_sd,0.006346
+revised_4o,ACE-Leakproof,agent,null_sd,0.007545
+revised_mini,ACE-Leakproof (mini),agent,null_sd,0.007511
+v2_4o,ACE-Objective,agent,null_sd,0.01075
+v2_mini,ACE-Objective (mini),agent,null_sd,0.014086
+v7_4o,ACE-Rulebook,agent,null_sd,0.00678
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,null_sd,0.006412
+v8_4o,ACE-Parsimony,agent,null_sd,0.00733
+v8_clean,ACE-Parsimony (clean data),agent,null_sd,0.007241
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,null_sd,0.006366
+size (big-small),size (big-small),baseline,null_sd,0.00052
+value (high-low bm),value (high-low bm),baseline,null_sd,0.003314
+momentum (win-lose),momentum (win-lose),baseline,null_sd,0.003355
+sentiment (high-low),sentiment (high-low),baseline,null_sd,0.004218
+best trailing-12m factor,best trailing-12m factor,baseline,null_sd,0.002881
+value+momentum composite,value+momentum composite,baseline,null_sd,0.003573
+"search, 1 condition","search, 1 condition",baseline,null_sd,0.00412
+"search, 1-2 conditions","search, 1-2 conditions",baseline,null_sd,0.008447
+cap8_clean,"Capacity run, 8 rounds",agent,null_pct,0.455022
+preprint_4o,ACE-Preprint,agent,null_pct,0.312094
+preprint_clean,ACE-Preprint (clean data),agent,null_pct,0.816342
+preprint_mini,ACE-Preprint (mini),agent,null_pct,0.761369
+r1_clean,"1 round, clean data",agent,null_pct,0.627436
+r1_momleak,"1 round, momentum leaked",agent,null_pct,0.372064
+r1_sizeleak,"1 round, size leaked",agent,null_pct,0.126687
+revised_4o,ACE-Leakproof,agent,null_pct,0.938281
+revised_mini,ACE-Leakproof (mini),agent,null_pct,0.308096
+v2_4o,ACE-Objective,agent,null_pct,0.609945
+v2_mini,ACE-Objective (mini),agent,null_pct,0.593953
+v7_4o,ACE-Rulebook,agent,null_pct,0.192154
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,null_pct,0.266117
+v8_4o,ACE-Parsimony,agent,null_pct,0.092704
+v8_clean,ACE-Parsimony (clean data),agent,null_pct,0.946777
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,null_pct,0.774363
+size (big-small),size (big-small),baseline,null_pct,0.510495
+value (high-low bm),value (high-low bm),baseline,null_pct,0.991254
+momentum (win-lose),momentum (win-lose),baseline,null_pct,0.992254
+sentiment (high-low),sentiment (high-low),baseline,null_pct,0.885807
+best trailing-12m factor,best trailing-12m factor,baseline,null_pct,0.169165
+value+momentum composite,value+momentum composite,baseline,null_pct,0.99925
+"search, 1 condition","search, 1 condition",baseline,null_pct,0.457021
+"search, 1-2 conditions","search, 1-2 conditions",baseline,null_pct,0.806347
+cap8_clean,"Capacity run, 8 rounds",agent,null_p_one_sided,0.544978
+preprint_4o,ACE-Preprint,agent,null_p_one_sided,0.687906
+preprint_clean,ACE-Preprint (clean data),agent,null_p_one_sided,0.183658
+preprint_mini,ACE-Preprint (mini),agent,null_p_one_sided,0.238631
+r1_clean,"1 round, clean data",agent,null_p_one_sided,0.372564
+r1_momleak,"1 round, momentum leaked",agent,null_p_one_sided,0.627936
+r1_sizeleak,"1 round, size leaked",agent,null_p_one_sided,0.873313
+revised_4o,ACE-Leakproof,agent,null_p_one_sided,0.061719
+revised_mini,ACE-Leakproof (mini),agent,null_p_one_sided,0.691904
+v2_4o,ACE-Objective,agent,null_p_one_sided,0.390055
+v2_mini,ACE-Objective (mini),agent,null_p_one_sided,0.406047
+v7_4o,ACE-Rulebook,agent,null_p_one_sided,0.807846
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,null_p_one_sided,0.733883
+v8_4o,ACE-Parsimony,agent,null_p_one_sided,0.907296
+v8_clean,ACE-Parsimony (clean data),agent,null_p_one_sided,0.053223
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,null_p_one_sided,0.225637
+size (big-small),size (big-small),baseline,null_p_one_sided,0.489505
+value (high-low bm),value (high-low bm),baseline,null_p_one_sided,0.008746
+momentum (win-lose),momentum (win-lose),baseline,null_p_one_sided,0.007746
+sentiment (high-low),sentiment (high-low),baseline,null_p_one_sided,0.114193
+best trailing-12m factor,best trailing-12m factor,baseline,null_p_one_sided,0.830835
+value+momentum composite,value+momentum composite,baseline,null_p_one_sided,0.00075
+"search, 1 condition","search, 1 condition",baseline,null_p_one_sided,0.542979
+"search, 1-2 conditions","search, 1-2 conditions",baseline,null_p_one_sided,0.193653
+cap8_clean,"Capacity run, 8 rounds",agent,min_detectable_mean_80pct,0.042244
+preprint_4o,ACE-Preprint,agent,min_detectable_mean_80pct,0.034265
+preprint_clean,ACE-Preprint (clean data),agent,min_detectable_mean_80pct,0.024892
+preprint_mini,ACE-Preprint (mini),agent,min_detectable_mean_80pct,0.016697
+r1_clean,"1 round, clean data",agent,min_detectable_mean_80pct,0.02757
+r1_momleak,"1 round, momentum leaked",agent,min_detectable_mean_80pct,0.036635
+r1_sizeleak,"1 round, size leaked",agent,min_detectable_mean_80pct,0.036133
+revised_4o,ACE-Leakproof,agent,min_detectable_mean_80pct,0.015184
+revised_mini,ACE-Leakproof (mini),agent,min_detectable_mean_80pct,0.020724
+v2_4o,ACE-Objective,agent,min_detectable_mean_80pct,0.03587
+v2_mini,ACE-Objective (mini),agent,min_detectable_mean_80pct,0.037243
+v7_4o,ACE-Rulebook,agent,min_detectable_mean_80pct,0.041805
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,min_detectable_mean_80pct,0.036997
+v8_4o,ACE-Parsimony,agent,min_detectable_mean_80pct,0.044127
+v8_clean,ACE-Parsimony (clean data),agent,min_detectable_mean_80pct,0.02792
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,min_detectable_mean_80pct,0.031104
+size (big-small),size (big-small),baseline,min_detectable_mean_80pct,0.023029
+value (high-low bm),value (high-low bm),baseline,min_detectable_mean_80pct,0.019992
+momentum (win-lose),momentum (win-lose),baseline,min_detectable_mean_80pct,0.027517
+sentiment (high-low),sentiment (high-low),baseline,min_detectable_mean_80pct,0.016206
+best trailing-12m factor,best trailing-12m factor,baseline,min_detectable_mean_80pct,0.025578
+value+momentum composite,value+momentum composite,baseline,min_detectable_mean_80pct,0.017864
+"search, 1 condition","search, 1 condition",baseline,min_detectable_mean_80pct,0.026112
+"search, 1-2 conditions","search, 1-2 conditions",baseline,min_detectable_mean_80pct,0.045534
+cap8_clean,"Capacity run, 8 rounds",agent,months_needed_0.5pct,1215.0
+preprint_4o,ACE-Preprint,agent,months_needed_0.5pct,800.0
+preprint_clean,ACE-Preprint (clean data),agent,months_needed_0.5pct,423.0
+preprint_mini,ACE-Preprint (mini),agent,months_needed_0.5pct,192.0
+r1_clean,"1 round, clean data",agent,months_needed_0.5pct,519.0
+r1_momleak,"1 round, momentum leaked",agent,months_needed_0.5pct,915.0
+r1_sizeleak,"1 round, size leaked",agent,months_needed_0.5pct,890.0
+revised_4o,ACE-Leakproof,agent,months_needed_0.5pct,159.0
+revised_mini,ACE-Leakproof (mini),agent,months_needed_0.5pct,294.0
+v2_4o,ACE-Objective,agent,months_needed_0.5pct,877.0
+v2_mini,ACE-Objective (mini),agent,months_needed_0.5pct,945.0
+v7_4o,ACE-Rulebook,agent,months_needed_0.5pct,1190.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,months_needed_0.5pct,933.0
+v8_4o,ACE-Parsimony,agent,months_needed_0.5pct,1326.0
+v8_clean,ACE-Parsimony (clean data),agent,months_needed_0.5pct,532.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,months_needed_0.5pct,660.0
+size (big-small),size (big-small),baseline,months_needed_0.5pct,363.0
+value (high-low bm),value (high-low bm),baseline,months_needed_0.5pct,274.0
+momentum (win-lose),momentum (win-lose),baseline,months_needed_0.5pct,517.0
+sentiment (high-low),sentiment (high-low),baseline,months_needed_0.5pct,181.0
+best trailing-12m factor,best trailing-12m factor,baseline,months_needed_0.5pct,447.0
+value+momentum composite,value+momentum composite,baseline,months_needed_0.5pct,219.0
+"search, 1 condition","search, 1 condition",baseline,months_needed_0.5pct,466.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,months_needed_0.5pct,1411.0
+cap8_clean,"Capacity run, 8 rounds",agent,months_needed_1pct,306.0
+preprint_4o,ACE-Preprint,agent,months_needed_1pct,202.0
+preprint_clean,ACE-Preprint (clean data),agent,months_needed_1pct,108.0
+preprint_mini,ACE-Preprint (mini),agent,months_needed_1pct,50.0
+r1_clean,"1 round, clean data",agent,months_needed_1pct,132.0
+r1_momleak,"1 round, momentum leaked",agent,months_needed_1pct,230.0
+r1_sizeleak,"1 round, size leaked",agent,months_needed_1pct,224.0
+revised_4o,ACE-Leakproof,agent,months_needed_1pct,42.0
+revised_mini,ACE-Leakproof (mini),agent,months_needed_1pct,75.0
+v2_4o,ACE-Objective,agent,months_needed_1pct,221.0
+v2_mini,ACE-Objective (mini),agent,months_needed_1pct,238.0
+v7_4o,ACE-Rulebook,agent,months_needed_1pct,299.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,months_needed_1pct,235.0
+v8_4o,ACE-Parsimony,agent,months_needed_1pct,333.0
+v8_clean,ACE-Parsimony (clean data),agent,months_needed_1pct,135.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,months_needed_1pct,167.0
+size (big-small),size (big-small),baseline,months_needed_1pct,93.0
+value (high-low bm),value (high-low bm),baseline,months_needed_1pct,70.0
+momentum (win-lose),momentum (win-lose),baseline,months_needed_1pct,131.0
+sentiment (high-low),sentiment (high-low),baseline,months_needed_1pct,47.0
+best trailing-12m factor,best trailing-12m factor,baseline,months_needed_1pct,114.0
+value+momentum composite,value+momentum composite,baseline,months_needed_1pct,57.0
+"search, 1 condition","search, 1 condition",baseline,months_needed_1pct,118.0
+"search, 1-2 conditions","search, 1-2 conditions",baseline,months_needed_1pct,355.0
+cap8_clean,"Capacity run, 8 rounds",agent,mean_ex_entrants,-0.00073
+preprint_4o,ACE-Preprint,agent,mean_ex_entrants,-0.009229
+preprint_clean,ACE-Preprint (clean data),agent,mean_ex_entrants,0.008352
+preprint_mini,ACE-Preprint (mini),agent,mean_ex_entrants,0.002672
+r1_clean,"1 round, clean data",agent,mean_ex_entrants,0.007547
+r1_momleak,"1 round, momentum leaked",agent,mean_ex_entrants,0.001114
+r1_sizeleak,"1 round, size leaked",agent,mean_ex_entrants,-6.9e-05
+revised_4o,ACE-Leakproof,agent,mean_ex_entrants,0.00645
+revised_mini,ACE-Leakproof (mini),agent,mean_ex_entrants,-0.005325
+v2_4o,ACE-Objective,agent,mean_ex_entrants,0.003827
+v2_mini,ACE-Objective (mini),agent,mean_ex_entrants,0.00193
+v7_4o,ACE-Rulebook,agent,mean_ex_entrants,0.00063
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,mean_ex_entrants,0.003878
+v8_4o,ACE-Parsimony,agent,mean_ex_entrants,-0.00335
+v8_clean,ACE-Parsimony (clean data),agent,mean_ex_entrants,0.011535
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,mean_ex_entrants,0.013771
+size (big-small),size (big-small),baseline,mean_ex_entrants,0.007923
+value (high-low bm),value (high-low bm),baseline,mean_ex_entrants,0.006524
+momentum (win-lose),momentum (win-lose),baseline,mean_ex_entrants,0.009731
+sentiment (high-low),sentiment (high-low),baseline,mean_ex_entrants,0.005499
+best trailing-12m factor,best trailing-12m factor,baseline,mean_ex_entrants,-0.002042
+value+momentum composite,value+momentum composite,baseline,mean_ex_entrants,0.011298
+"search, 1 condition","search, 1 condition",baseline,mean_ex_entrants,-9.3e-05
+"search, 1-2 conditions","search, 1-2 conditions",baseline,mean_ex_entrants,0.003754
+cap8_clean,"Capacity run, 8 rounds",agent,t_ex_entrants,-0.051162
+preprint_4o,ACE-Preprint,agent,t_ex_entrants,-0.798679
+preprint_clean,ACE-Preprint (clean data),agent,t_ex_entrants,0.9937
+preprint_mini,ACE-Preprint (mini),agent,t_ex_entrants,0.474427
+r1_clean,"1 round, clean data",agent,t_ex_entrants,0.810964
+r1_momleak,"1 round, momentum leaked",agent,t_ex_entrants,0.090058
+r1_sizeleak,"1 round, size leaked",agent,t_ex_entrants,-0.005651
+revised_4o,ACE-Leakproof,agent,t_ex_entrants,1.258296
+revised_mini,ACE-Leakproof (mini),agent,t_ex_entrants,-0.759131
+v2_4o,ACE-Objective,agent,t_ex_entrants,0.31596
+v2_mini,ACE-Objective (mini),agent,t_ex_entrants,0.153616
+v7_4o,ACE-Rulebook,agent,t_ex_entrants,0.044614
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,t_ex_entrants,0.310953
+v8_4o,ACE-Parsimony,agent,t_ex_entrants,-0.22462
+v8_clean,ACE-Parsimony (clean data),agent,t_ex_entrants,1.224048
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,t_ex_entrants,1.306083
+size (big-small),size (big-small),baseline,t_ex_entrants,1.012453
+value (high-low bm),value (high-low bm),baseline,t_ex_entrants,0.967
+momentum (win-lose),momentum (win-lose),baseline,t_ex_entrants,1.047738
+sentiment (high-low),sentiment (high-low),baseline,t_ex_entrants,1.005317
+best trailing-12m factor,best trailing-12m factor,baseline,t_ex_entrants,-0.235588
+value+momentum composite,value+momentum composite,baseline,t_ex_entrants,1.865191
+"search, 1 condition","search, 1 condition",baseline,t_ex_entrants,-0.010508
+"search, 1-2 conditions","search, 1-2 conditions",baseline,t_ex_entrants,0.244232
+cap8_clean,"Capacity run, 8 rounds",agent,mean_saved_in_oos_json,-0.00073
+preprint_4o,ACE-Preprint,agent,mean_saved_in_oos_json,-0.009175
+preprint_clean,ACE-Preprint (clean data),agent,mean_saved_in_oos_json,0.008389
+preprint_mini,ACE-Preprint (mini),agent,mean_saved_in_oos_json,2.3e-05
+r1_clean,"1 round, clean data",agent,mean_saved_in_oos_json,0.007547
+r1_momleak,"1 round, momentum leaked",agent,mean_saved_in_oos_json,0.001114
+r1_sizeleak,"1 round, size leaked",agent,mean_saved_in_oos_json,0.000324
+revised_4o,ACE-Leakproof,agent,mean_saved_in_oos_json,0.001773
+revised_mini,ACE-Leakproof (mini),agent,mean_saved_in_oos_json,-0.00608
+v2_4o,ACE-Objective,agent,mean_saved_in_oos_json,0.003
+v2_mini,ACE-Objective (mini),agent,mean_saved_in_oos_json,0.001946
+v7_4o,ACE-Rulebook,agent,mean_saved_in_oos_json,0.029248
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,mean_saved_in_oos_json,0.037731
+v8_4o,ACE-Parsimony,agent,mean_saved_in_oos_json,0.028586
+v8_clean,ACE-Parsimony (clean data),agent,mean_saved_in_oos_json,0.011535
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,mean_saved_in_oos_json,0.044394
+r1_momleak,"1 round, momentum leaked",agent,mean_as_seen_by_agent,0.090342
+r1_sizeleak,"1 round, size leaked",agent,mean_as_seen_by_agent,0.030754
+cap8_clean,"Capacity run, 8 rounds",agent,p_two_sided_holm,1.0
+preprint_4o,ACE-Preprint,agent,p_two_sided_holm,1.0
+preprint_clean,ACE-Preprint (clean data),agent,p_two_sided_holm,1.0
+preprint_mini,ACE-Preprint (mini),agent,p_two_sided_holm,1.0
+r1_clean,"1 round, clean data",agent,p_two_sided_holm,1.0
+r1_momleak,"1 round, momentum leaked",agent,p_two_sided_holm,1.0
+r1_sizeleak,"1 round, size leaked",agent,p_two_sided_holm,1.0
+revised_4o,ACE-Leakproof,agent,p_two_sided_holm,1.0
+revised_mini,ACE-Leakproof (mini),agent,p_two_sided_holm,1.0
+v2_4o,ACE-Objective,agent,p_two_sided_holm,1.0
+v2_mini,ACE-Objective (mini),agent,p_two_sided_holm,1.0
+v7_4o,ACE-Rulebook,agent,p_two_sided_holm,1.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,p_two_sided_holm,1.0
+v8_4o,ACE-Parsimony,agent,p_two_sided_holm,1.0
+v8_clean,ACE-Parsimony (clean data),agent,p_two_sided_holm,1.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,p_two_sided_holm,1.0
+cap8_clean,"Capacity run, 8 rounds",agent,alpha_4f_p_holm,0.753651
+preprint_4o,ACE-Preprint,agent,alpha_4f_p_holm,1.0
+preprint_clean,ACE-Preprint (clean data),agent,alpha_4f_p_holm,1.0
+preprint_mini,ACE-Preprint (mini),agent,alpha_4f_p_holm,1.0
+r1_clean,"1 round, clean data",agent,alpha_4f_p_holm,1.0
+r1_momleak,"1 round, momentum leaked",agent,alpha_4f_p_holm,1.0
+r1_sizeleak,"1 round, size leaked",agent,alpha_4f_p_holm,0.116234
+revised_4o,ACE-Leakproof,agent,alpha_4f_p_holm,1.0
+revised_mini,ACE-Leakproof (mini),agent,alpha_4f_p_holm,1.0
+v2_4o,ACE-Objective,agent,alpha_4f_p_holm,1.0
+v2_mini,ACE-Objective (mini),agent,alpha_4f_p_holm,1.0
+v7_4o,ACE-Rulebook,agent,alpha_4f_p_holm,1.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,alpha_4f_p_holm,1.0
+v8_4o,ACE-Parsimony,agent,alpha_4f_p_holm,0.416774
+v8_clean,ACE-Parsimony (clean data),agent,alpha_4f_p_holm,1.0
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,alpha_4f_p_holm,1.0
+cap8_clean,"Capacity run, 8 rounds",agent,skill_char_p_holm,1.0
+preprint_4o,ACE-Preprint,agent,skill_char_p_holm,1.0
+preprint_clean,ACE-Preprint (clean data),agent,skill_char_p_holm,1.0
+preprint_mini,ACE-Preprint (mini),agent,skill_char_p_holm,1.0
+r1_clean,"1 round, clean data",agent,skill_char_p_holm,1.0
+r1_momleak,"1 round, momentum leaked",agent,skill_char_p_holm,1.0
+r1_sizeleak,"1 round, size leaked",agent,skill_char_p_holm,1.0
+revised_4o,ACE-Leakproof,agent,skill_char_p_holm,1.0
+revised_mini,ACE-Leakproof (mini),agent,skill_char_p_holm,1.0
+v2_4o,ACE-Objective,agent,skill_char_p_holm,1.0
+v2_mini,ACE-Objective (mini),agent,skill_char_p_holm,1.0
+v7_4o,ACE-Rulebook,agent,skill_char_p_holm,1.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,skill_char_p_holm,1.0
+v8_4o,ACE-Parsimony,agent,skill_char_p_holm,1.0
+v8_clean,ACE-Parsimony (clean data),agent,skill_char_p_holm,0.838872
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,skill_char_p_holm,1.0
+cap8_clean,"Capacity run, 8 rounds",agent,null_p_one_sided_holm,1.0
+preprint_4o,ACE-Preprint,agent,null_p_one_sided_holm,1.0
+preprint_clean,ACE-Preprint (clean data),agent,null_p_one_sided_holm,1.0
+preprint_mini,ACE-Preprint (mini),agent,null_p_one_sided_holm,1.0
+r1_clean,"1 round, clean data",agent,null_p_one_sided_holm,1.0
+r1_momleak,"1 round, momentum leaked",agent,null_p_one_sided_holm,1.0
+r1_sizeleak,"1 round, size leaked",agent,null_p_one_sided_holm,1.0
+revised_4o,ACE-Leakproof,agent,null_p_one_sided_holm,0.925787
+revised_mini,ACE-Leakproof (mini),agent,null_p_one_sided_holm,1.0
+v2_4o,ACE-Objective,agent,null_p_one_sided_holm,1.0
+v2_mini,ACE-Objective (mini),agent,null_p_one_sided_holm,1.0
+v7_4o,ACE-Rulebook,agent,null_p_one_sided_holm,1.0
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,null_p_one_sided_holm,1.0
+v8_4o,ACE-Parsimony,agent,null_p_one_sided_holm,1.0
+v8_clean,ACE-Parsimony (clean data),agent,null_p_one_sided_holm,0.851574
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,null_p_one_sided_holm,1.0
+cap8_clean,"Capacity run, 8 rounds",agent,minus_size,-0.008895
+preprint_4o,ACE-Preprint,agent,minus_size,-0.017336
+preprint_clean,ACE-Preprint (clean data),agent,minus_size,0.000224
+preprint_mini,ACE-Preprint (mini),agent,minus_size,-0.005566
+r1_clean,"1 round, clean data",agent,minus_size,-0.000619
+r1_momleak,"1 round, momentum leaked",agent,minus_size,-0.007052
+r1_sizeleak,"1 round, size leaked",agent,minus_size,-0.007841
+revised_4o,ACE-Leakproof,agent,minus_size,-0.001715
+revised_mini,ACE-Leakproof (mini),agent,minus_size,-0.013579
+v2_4o,ACE-Objective,agent,minus_size,-0.00433
+v2_mini,ACE-Objective (mini),agent,minus_size,-0.00622
+v7_4o,ACE-Rulebook,agent,minus_size,-0.007142
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_size,-0.00412
+v8_4o,ACE-Parsimony,agent,minus_size,-0.01129
+v8_clean,ACE-Parsimony (clean data),agent,minus_size,0.00337
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_size,0.00583
+cap8_clean,"Capacity run, 8 rounds",agent,minus_size_t,-0.80246
+preprint_4o,ACE-Preprint,agent,minus_size_t,-1.081086
+preprint_clean,ACE-Preprint (clean data),agent,minus_size_t,0.022262
+preprint_mini,ACE-Preprint (mini),agent,minus_size_t,-0.567894
+r1_clean,"1 round, clean data",agent,minus_size_t,-0.090373
+r1_momleak,"1 round, momentum leaked",agent,minus_size_t,-0.745825
+r1_sizeleak,"1 round, size leaked",agent,minus_size_t,-1.18657
+revised_4o,ACE-Leakproof,agent,minus_size_t,-0.179349
+revised_mini,ACE-Leakproof (mini),agent,minus_size_t,-1.244044
+v2_4o,ACE-Objective,agent,minus_size_t,-0.316953
+v2_mini,ACE-Objective (mini),agent,minus_size_t,-0.429131
+v7_4o,ACE-Rulebook,agent,minus_size_t,-0.76062
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_size_t,-0.596249
+v8_4o,ACE-Parsimony,agent,minus_size_t,-1.226428
+v8_clean,ACE-Parsimony (clean data),agent,minus_size_t,0.404729
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_size_t,0.863119
+cap8_clean,"Capacity run, 8 rounds",agent,minus_trailing,0.001136
+preprint_4o,ACE-Preprint,agent,minus_trailing,-0.007305
+preprint_clean,ACE-Preprint (clean data),agent,minus_trailing,0.010254
+preprint_mini,ACE-Preprint (mini),agent,minus_trailing,0.004465
+r1_clean,"1 round, clean data",agent,minus_trailing,0.009412
+r1_momleak,"1 round, momentum leaked",agent,minus_trailing,0.002979
+r1_sizeleak,"1 round, size leaked",agent,minus_trailing,0.00219
+revised_4o,ACE-Leakproof,agent,minus_trailing,0.008316
+revised_mini,ACE-Leakproof (mini),agent,minus_trailing,-0.003548
+v2_4o,ACE-Objective,agent,minus_trailing,0.005701
+v2_mini,ACE-Objective (mini),agent,minus_trailing,0.003811
+v7_4o,ACE-Rulebook,agent,minus_trailing,0.002888
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_trailing,0.005911
+v8_4o,ACE-Parsimony,agent,minus_trailing,-0.001259
+v8_clean,ACE-Parsimony (clean data),agent,minus_trailing,0.013401
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_trailing,0.015861
+cap8_clean,"Capacity run, 8 rounds",agent,minus_trailing_t,0.105545
+preprint_4o,ACE-Preprint,agent,minus_trailing_t,-0.467785
+preprint_clean,ACE-Preprint (clean data),agent,minus_trailing_t,1.040707
+preprint_mini,ACE-Preprint (mini),agent,minus_trailing_t,0.448951
+r1_clean,"1 round, clean data",agent,minus_trailing_t,1.141387
+r1_momleak,"1 round, momentum leaked",agent,minus_trailing_t,0.366448
+r1_sizeleak,"1 round, size leaked",agent,minus_trailing_t,0.235647
+revised_4o,ACE-Leakproof,agent,minus_trailing_t,0.902543
+revised_mini,ACE-Leakproof (mini),agent,minus_trailing_t,-0.357761
+v2_4o,ACE-Objective,agent,minus_trailing_t,0.561166
+v2_mini,ACE-Objective (mini),agent,minus_trailing_t,0.275858
+v7_4o,ACE-Rulebook,agent,minus_trailing_t,0.241314
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_trailing_t,0.61097
+v8_4o,ACE-Parsimony,agent,minus_trailing_t,-0.114972
+v8_clean,ACE-Parsimony (clean data),agent,minus_trailing_t,1.548426
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_trailing_t,1.720841
+cap8_clean,"Capacity run, 8 rounds",agent,minus_search,-0.004483
+preprint_4o,ACE-Preprint,agent,minus_search,-0.012924
+preprint_clean,ACE-Preprint (clean data),agent,minus_search,0.004636
+preprint_mini,ACE-Preprint (mini),agent,minus_search,-0.001154
+r1_clean,"1 round, clean data",agent,minus_search,0.003793
+r1_momleak,"1 round, momentum leaked",agent,minus_search,-0.00264
+r1_sizeleak,"1 round, size leaked",agent,minus_search,-0.003429
+revised_4o,ACE-Leakproof,agent,minus_search,0.002697
+revised_mini,ACE-Leakproof (mini),agent,minus_search,-0.009167
+v2_4o,ACE-Objective,agent,minus_search,8.2e-05
+v2_mini,ACE-Objective (mini),agent,minus_search,-0.001808
+v7_4o,ACE-Rulebook,agent,minus_search,-0.00273
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_search,0.000292
+v8_4o,ACE-Parsimony,agent,minus_search,-0.006878
+v8_clean,ACE-Parsimony (clean data),agent,minus_search,0.007782
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_search,0.010242
+cap8_clean,"Capacity run, 8 rounds",agent,minus_search_t,-0.268298
+preprint_4o,ACE-Preprint,agent,minus_search_t,-0.535958
+preprint_clean,ACE-Preprint (clean data),agent,minus_search_t,0.286237
+preprint_mini,ACE-Preprint (mini),agent,minus_search_t,-0.06755
+r1_clean,"1 round, clean data",agent,minus_search_t,0.242804
+r1_momleak,"1 round, momentum leaked",agent,minus_search_t,-0.146324
+r1_sizeleak,"1 round, size leaked",agent,minus_search_t,-0.20785
+revised_4o,ACE-Leakproof,agent,minus_search_t,0.189259
+revised_mini,ACE-Leakproof (mini),agent,minus_search_t,-0.529636
+v2_4o,ACE-Objective,agent,minus_search_t,0.005554
+v2_mini,ACE-Objective (mini),agent,minus_search_t,-0.094012
+v7_4o,ACE-Rulebook,agent,minus_search_t,-0.159594
+v8_1round_4o,"ACE-Parsimony, 1 round",agent,minus_search_t,0.016759
+v8_4o,ACE-Parsimony,agent,minus_search_t,-0.373927
+v8_clean,ACE-Parsimony (clean data),agent,minus_search_t,0.584528
+v8_single_4o,"ACE-Parsimony, 1 generator",agent,minus_search_t,0.626283
+"search, 1 condition","search, 1 condition",baseline,mean_in_training,0.019916
+"search, 1-2 conditions","search, 1-2 conditions",baseline,mean_in_training,0.042421
