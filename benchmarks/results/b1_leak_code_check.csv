@@ -1,0 +1,10 @@
+variable,"corr(change, NEXT month's return)","corr(change, past month's return)",leak,arm
+mve,0.046,0.806,False,clean
+bm,-0.004,-0.011,False,clean
+mom12m,0.013,0.522,False,clean
+mve,0.817,0.022,True,sizeleak
+bm,-0.004,-0.011,False,sizeleak
+mom12m,0.013,0.522,False,sizeleak
+mve,0.046,0.806,False,momleak
+bm,-0.004,-0.011,False,momleak
+mom12m,0.52,0.013,True,momleak

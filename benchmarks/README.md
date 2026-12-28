@@ -1,5 +1,7 @@
 # Agentic benchmarks (1) and (2)
 
+> **Correction, 28 December 2026.** The size variable (`mve`) used in these runs was stamped one month early and contained the next month's return. The performance results reported before that date, the size-factor finding, and the link between judge scores and Sharpe ratios are **withdrawn**. The process scores were given on those same runs. Corrected results: `benchmarks/benchmark1_corrected_findings.ipynb`. **Start with that notebook.**
+
 These benchmarks implement the two-stage benchmark plan of Nov 2026 (stages from Agostino's email of Nov 15).
 
 | | Benchmark (1): decision process | Benchmark (2): performance explanation |
@@ -9,7 +11,7 @@ These benchmarks implement the two-stage benchmark plan of Nov 2026 (stages from
 | LLM | Claude Opus 5.5 as **judge** (a different family from GPT-4o); blind to outcomes | Claude Opus 5.5 as **explainer**, with a read-only SQL tool |
 | Checked by | Deterministic audit + 2 human reviewers per rubric item | Automatic recomputation of every typed claim + fact sheet + human score |
 | Runs | grid: 19 decision months (2024-05 .. 2025-11) × workflow versions (preprint, revised, v2-v8, ablations) | 1 |
-| Notebook | **`benchmarks/benchmark1_frameworks.ipynb`** (start here: every framework's rulebook, portfolio, judge scorecard and performance); `benchmarks/benchmark1_process_scoring.ipynb` | `benchmarks/benchmark2_performance_explanation.ipynb` |
+| Notebook | **`benchmarks/benchmark1_frameworks.ipynb`** (before the correction: every framework's rulebook, portfolio, judge scorecard and performance); `benchmarks/benchmark1_process_scoring.ipynb` | `benchmarks/benchmark2_performance_explanation.ipynb` |
 
 ## Files
 - `common.py`: paths, data-file lookup, API keys (from `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` or a key file outside the repo, never committed), a read-only SQL tool, and `run_claude`, a logged tool loop with a JSON-schema final answer.
@@ -34,6 +36,11 @@ These benchmarks implement the two-stage benchmark plan of Nov 2026 (stages from
   ACE-Parsimony) and two ablations side by side: final rulebook, judge scorecard, out-of-sample result per run,
   exported to `results/b1_frameworks.json` (no licensed data); `portfolio()` rebuilds each side's names.
   Rebuild the export with `python -m benchmarks.b1_frameworks`. Notebook: `benchmarks/benchmark1_frameworks.ipynb`.
+- `b1_data.py`: corrected inputs, the planted-leak data versions, and the code check for mis-stamped variables.
+- `b1_evaluation.py`: matched random portfolios, factor alpha, costs, baselines, power, multiple testing (`--test` runs its checks).
+- `b1_leak_test.py`: planted-leak test: agents, blind case folders for judges, scoring of the verdicts.
+- `b1_capacity.py`: one agent for 1 to 8 rounds, with a random-search placebo.
+- `b1_corrected.py`: exports the result files read by `benchmark1_corrected_findings.ipynb`.
 - `b2_attribution.py`: data assembly, the fact sheet (Sharpe decomposition, by year, leave-one-quarter-out, CAPM, stock / leg / industry contributions, exposures), the typed-claim schema, and `verify_claims`.
 - `b2_explain.py`: runs the explainer and builds the review table.
 - `results/`: shareable outputs (scores, claims, review sheets). No raw transcripts.

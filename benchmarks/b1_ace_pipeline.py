@@ -134,13 +134,15 @@ def windows(eval_date: str) -> tuple[str, str]:
 
 def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per_minute: int = 60,
               arm: str = "preprint", fixes: tuple[str, ...] | None = None, min_tests: int = 3, tag: str = "",
-              run: str | None = None, min_rounds: int = 3, max_rounds: int = 6, v8_opts: dict | None = None) -> Path:
+              run: str | None = None, min_rounds: int = 3, max_rounds: int = 6, v8_opts: dict | None = None,
+              data_arm: str = "clean") -> Path:
     """Run training (ACE x iterations) + zero-shot evaluation for one month; returns the output directory.
 
     arm="preprint": the preprint pipeline as is; output in b1/<YYYY-MM>/ (where the first runs live).
     arm="revised":  plus the fixes in b1_revised (all three by default); output in b1/revised/<YYYY-MM><tag>/.
     arm="v2":       the revised arm plus b1_v2 (signed SELL edge, window lock, objective loop with min/max rounds);
                     output in b1/v2/<YYYY-MM><tag>/.
+    data_arm:       which copy of the inputs the agents see (b1_data.ARMS); runs before 2026-12-28 used "legacy".
     run:            overrides the output folder under b1/ (e.g. "grid/v2_4o/2024-07").
     """
     os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
@@ -148,8 +150,8 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
     os.environ.setdefault("OTEL_SDK_DISABLED", "true")
     os.environ["OPENAI_API_KEY"] = read_key("openai")           # env var or key file; never printed or logged
 
-    work = LOCAL / "b1" / "db"
-    build_databases(work)
+    from .b1_data import db_dir
+    work = db_dir(data_arm)
     month = pd.Timestamp(eval_date).strftime("%Y-%m") + tag
     if arm == "revised":
         from .b1_revised import ALL_FIXES
@@ -209,7 +211,7 @@ def run_month(eval_date: str, model: str = MODEL, iterations: int = 3, calls_per
     meta = dict(eval_date=eval_date, training_start=training_start, training_end=training_end, model=model,
                 iterations=iterations, seconds=round(time.time() - t0, 1), usage=rec.usage, steps=rec.n,
                 source_notebook=str(NB.relative_to(REPO)), run_at=datetime.now().isoformat(timespec="seconds"),
-                run=run, arm=arm, fixes=list(fixes or []), min_tests=min_tests if arm in ("revised", "v2", "v3", "v4", "v5", "v6", "v7", "v8") else None,
+                run=run, arm=arm, data_arm=data_arm, fixes=list(fixes or []), min_tests=min_tests if arm in ("revised", "v2", "v3", "v4", "v5", "v6", "v7", "v8") else None,
                 guardrail_log=S.get("guardrail_log", []))
     if arm in ("v2", "v3", "v4", "v5", "v6", "v7", "v8"):
         meta.update(min_rounds=min_rounds, max_rounds=max_rounds, rounds=len(S["ace_history"]),

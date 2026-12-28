@@ -25,7 +25,8 @@ import numpy as np
 import pandas as pd
 
 from .common import LOCAL, RESULTS, SQLTool, run_claude
-from .b1_ace_pipeline import build_databases, paper_preprint_source
+from .b1_ace_pipeline import paper_preprint_source
+from .b1_data import db_dir
 
 B1 = LOCAL / "b1"
 
@@ -158,11 +159,18 @@ def prompt_example_conditions() -> set[tuple]:
     return {(v, o, float(n)) for v, o, n in _COND.findall(src)}
 
 
+def join_fenced_rules(block: str) -> str:
+    """A rule written over several lines in a ``` fence after "BUY if:" / "SELL if:" is put on one line. Without this the
+    parsers below found no rule, and the run was scored as holding nothing (fixed 2026-12-28; it affected ACE-Preprint)."""
+    return re.sub(r"((?:BUY|SELL)\**\s+if\s*\**\s*:?\s*\**)\s*```\w*\s*\n(.*?)```",
+                  lambda m: m.group(1) + " " + " ".join(m.group(2).split()) + "\n", block, flags=re.S | re.I)
+
+
 def extract_final_rule(text: str) -> dict:
     """BUY/SELL lines of section 3 (UNIFIED BOOLEAN INTEGRATION RULE) of the final zero-shot output."""
     sec = text.split("--- FINAL ZERO-SHOT STRATEGY ---")[-1]
     m = re.search(r"UNIFIED BOOLEAN INTEGRATION RULE.*?(?=\n\s*4\.|\Z)", sec, re.S | re.I)
-    block = m.group(0) if m else sec
+    block = join_fenced_rules(m.group(0) if m else sec)
     rule = {}
     for side in ("BUY", "SELL"):
         mm = re.search(rf"{side}\s+if\s*:?\s*`?(.+?)`?\s*$", block, re.I | re.M)
@@ -170,10 +178,9 @@ def extract_final_rule(text: str) -> dict:
     return rule
 
 
-def cross_section(eval_date: str) -> pd.DataFrame:
+def cross_section(eval_date: str, arm: str = "clean") -> pd.DataFrame:
     """Fundamentals at the decision date + trailing-30-day sentiment exactly as the pipeline's test_sentiment_condition."""
-    db = B1 / "db"
-    build_databases(db)                  # no-op if present; otherwise built from the CSVs (no LLM)
+    db = db_dir(arm)                     # built from the CSVs on first use (no LLM)
     f = pd.read_sql_query("SELECT ticker, mve, bm, mom12m, ret_fwd_1 FROM firms WHERE datadate = ?",
                           sqlite3.connect(db / "firm_data.db"), params=[eval_date])
     end = pd.Timestamp(eval_date)
@@ -239,7 +246,7 @@ def audit(traj: list[dict], meta: dict) -> dict:
 
     execu = {"BUY": None, "SELL": None, "overlap": None, "error": None}
     try:
-        X = cross_section(ev)
+        X = cross_section(ev, meta.get("data_arm", "legacy"))
         b, s_ = eval_rule(rule["BUY"], X), eval_rule(rule["SELL"], X)
         execu = {"universe": len(X), "BUY": int(b.sum()), "SELL": int(s_.sum()), "overlap": int((b & s_).sum()), "error": None}
     except Exception as e:                                         # an unparseable rule is itself a finding
@@ -271,7 +278,7 @@ def outcome(month: str) -> dict:
     """Realized next-month (excess) return of the final BUY / SELL names. NOT shown to the judge."""
     traj, meta = load_trajectory(month)
     a = audit(traj, meta)
-    X = cross_section(meta["eval_date"])
+    X = cross_section(meta["eval_date"])          # always the point-in-time data
     r = a["final_rule"]
     try:
         b, s = eval_rule(r["BUY"], X), eval_rule(r["SELL"], X)
@@ -289,8 +296,7 @@ def outcome(month: str) -> dict:
 # ---------------------------------------------------------------------------------------------------------------
 def judge_tools(meta: dict) -> list[SQLTool]:
     """The same two databases the agents used, with outcomes at/after the decision date masked."""
-    db, ev, tr_end = B1 / "db", meta["eval_date"], meta["training_end"]
-    build_databases(db)
+    db, ev, tr_end = db_dir(meta.get("data_arm", "legacy")), meta["eval_date"], meta["training_end"]
     con = duckdb.connect()
     f = pd.read_sql_query("SELECT * FROM firms", sqlite3.connect(db / "firm_data.db"))
     f.loc[f.datadate >= ev, "ret_fwd_1"] = np.nan

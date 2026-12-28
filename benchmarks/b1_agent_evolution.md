@@ -1,5 +1,7 @@
 # Benchmark (1): how the agent changed from the preprint pipeline to v8
 
+> **Correction, 28 December 2026.** The size variable (`mve`) used in these runs was stamped one month early and contained the next month's return. The performance results in this file, the size-factor finding, and the link between judge scores and Sharpe ratios are **withdrawn**. The process scores were given on those same runs. Corrected results: `benchmarks/benchmark1_corrected_findings.ipynb`.
+
 *Updated 2026-12-21. Code: `benchmarks/` (`b1_ace_pipeline.py`, `b1_revised.py`, `b1_v2.py`, `b1_v6.py`, `b1_v8.py`).
 Runs: `data_local/benchmarks/b1/grid/<variant>/<YYYY-MM>/` (git-ignored). Model: GPT-4o (`gpt-4o-2024-08-06`, temperature 0).
 Judge: Claude Opus 5.5, rubric P1-P9 (0/1/2 each, total 0-18) plus an overall 0/1/2, blind to outcomes.*

@@ -68,7 +68,7 @@ def error_hint(e: Exception) -> str:
 MAT = 0.002              # parsimony: minimum gain per month for sentiment to enter a side
 COMPLEXITY = {"F_ONLY": 0, "S_ONLY": 0, "F_VETO": 1, "S_VETO": 1, "AND": 2, "OR": 2}
 LEGS_NOTE = """RATIONALE FORMAT (v8): besides "rationale" (a short summary), the JSON has "legs": one entry per atom of the
-final rulebook, e.g. {"leg": "BUY mve > p80", "mechanism": "...", "evidence": "...", "textbook_sign": "...", "risk": "..."}.
+final rulebook, e.g. {"leg": "BUY <variable> > p<percentile>", "mechanism": "...", "evidence": "...", "textbook_sign": "...", "risk": "..."}.
 - mechanism: the economic channel (risk premium, behavioural under/over-reaction, flows or market regime) that makes this
   condition earn its edge, supported by describe_selection (what the selected names look like) for this window.
 - evidence: THIS atom's own numbers from the ATOMS ON THEIR OWN table of evaluate_rulebook (edge, t, names), plus

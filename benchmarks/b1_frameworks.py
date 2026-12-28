@@ -196,7 +196,7 @@ def portfolio(E: dict, variant: str, month: str) -> dict:
     from .b1_judge import cross_section
     from .b1_v2 import apply_rule
     r = card(E, variant, month)
-    X = cross_section(r["eval_date"]).assign(datadate=r["eval_date"])
+    X = cross_section(r["eval_date"], "legacy").assign(datadate=r["eval_date"])
     X["size_pct"] = X.mve.rank(pct=True) * 100
     a = apply_rule(X, r["rule"]["BUY"], r["rule"]["SELL"]).merge(X.drop(columns=["ret_fwd_1", "datadate"]),
                                                                     on="ticker")

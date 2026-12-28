@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from .b1_ace_pipeline import MODEL
+from .b1_judge import join_fenced_rules
 from .b1_revised import ALL_FIXES, FUND_VARS, SENT_VARS, _ro, revised_namespace
 
 V2_FIXES = (*ALL_FIXES, "sell_sign", "window_lock", "objective")
@@ -257,7 +258,7 @@ def extract_unified(text: str) -> dict:
     """BUY/SELL of the unified rule (section 3) of a rulebook or final strategy; tolerant of bullets and backticks."""
     text = str(text).split("--- FINAL ZERO-SHOT STRATEGY ---")[-1]
     m = re.search(r"UNIFIED BOOLEAN INTEGRATION RULE.*?(?=\n\s*(?:#+\s*)?\**\s*4\.|\Z)", text, re.S | re.I)
-    block = m.group(0) if m else text
+    block = join_fenced_rules(m.group(0) if m else text)
     rule = {}
     for side in ("BUY", "SELL"):
         mm = re.search(rf"\**{side}\**\s+if\s*\**\s*:?\s*\**\s*`?(.+?)`?\s*$", block, re.I | re.M)
